@@ -1,0 +1,42 @@
+[
+  {
+    "venue": "CRYPTO 2025",
+    "url": "https://crypto.iacr.org/2025/"
+  },
+  {
+    "venue": "STOC 2025",
+    "url": "https://acm-stoc.org/stoc2025/"
+  },
+  {
+    "venue": "EUROCRYPT 2025",
+    "url": "https://eurocrypt.iacr.org/2025/"
+  },
+  {
+    "venue": "TCC 2024",
+    "url": "https://tcc.iacr.org/2024/"
+  },
+  {
+    "venue": "CRYPTO 2024",
+    "url": "https://crypto.iacr.org/2024/"
+  },
+  {
+    "venue": "FOCS 2023",
+    "url": "https://focs.computer.org/2023/"
+  },
+  {
+    "venue": "ITCS 2023",
+    "url": "https://itcs-conf.org/itcs23/itcs23-program.html"
+  },
+  {
+    "venue": "TCC 2022",
+    "url": "https://tcc.iacr.org/2022/"
+  },
+  {
+    "venue": "EUROCRYPT 2022",
+    "url": "https://eurocrypt.iacr.org/2022/"
+  },
+  {
+    "venue": "TCC 2021",
+    "url": "https://tcc.iacr.org/2021/"
+  }
+]

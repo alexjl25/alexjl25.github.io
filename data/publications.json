@@ -1,0 +1,697 @@
+[
+  {
+    "id": "lazy-sampling",
+    "title": "Quantum Lazy Sampling and Path Recording for Any Group",
+    "authors": [
+      "Ben Foxman",
+      "Alex Lombardi",
+      "Fermi Ma",
+      "Barak Nehoran",
+      "John Wright"
+    ],
+    "year": 2026,
+    "kind": "paper",
+    "venues": [],
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2606.30281"
+      }
+    ]
+  },
+  {
+    "id": "explicit-separations",
+    "title": "Explicit Separations for One-Query Unitary Synthesis",
+    "authors": [
+      "Fangqi Dong",
+      "Alex Lombardi",
+      "Fermi Ma"
+    ],
+    "year": 2026,
+    "kind": "paper",
+    "venues": [
+      "FOCS 2026"
+    ],
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2607.26478"
+      }
+    ]
+  },
+  {
+    "id": "snargs-ns-pcps",
+    "title": "SNARGs for NP and Non-Signaling PCPs, Revisited",
+    "authors": [
+      "Lalita Devadas",
+      "Samuel B. Hopkins",
+      "Yael Tauman Kalai",
+      "Pravesh K. Kothari",
+      "Alex Lombardi",
+      "Surya Mathialagan"
+    ],
+    "year": 2026,
+    "kind": "paper",
+    "venues": [
+      "STOC 2026"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2026/006"
+      }
+    ]
+  },
+  {
+    "id": "strong-random-unitaries",
+    "title": "Strong Random Unitaries and Fast Scrambling",
+    "authors": [
+      "Thomas Schuster",
+      "Fermi Ma",
+      "Alex Lombardi",
+      "Fernando Brandão",
+      "Hsin-Yuan Huang"
+    ],
+    "year": 2026,
+    "kind": "paper",
+    "venues": [
+      "QIP 2026 (Plenary Talk)"
+    ],
+    "links": [
+      {
+        "label": "arXiv",
+        "url": "https://arxiv.org/abs/2509.26310"
+      }
+    ]
+  },
+  {
+    "id": "cryptography-worst-case",
+    "title": "Cryptography meets worst-case complexity: Optimal security and more from iO and worst-case assumptions",
+    "authors": [
+      "Rahul Ilango",
+      "Alex Lombardi"
+    ],
+    "year": 2025,
+    "kind": "paper",
+    "venues": [
+      "FOCS 2025"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2025/1087"
+      }
+    ]
+  },
+  {
+    "id": "universal-snargs",
+    "title": "Universal SNARGs for NP from Proofs of Correctness",
+    "authors": [
+      "Zhengzhong Jin",
+      "Yael Tauman Kalai",
+      "Alex Lombardi",
+      "Surya Mathialagan"
+    ],
+    "year": 2025,
+    "kind": "paper",
+    "venues": [
+      "STOC 2025"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2024/2015"
+      }
+    ]
+  },
+  {
+    "id": "snargs-lwe",
+    "title": "SNARGs under LWE via Propositional Proofs",
+    "authors": [
+      "Zhengzhong Jin",
+      "Yael Tauman Kalai",
+      "Alex Lombardi",
+      "Vinod Vaikuntanathan"
+    ],
+    "year": 2024,
+    "kind": "paper",
+    "venues": [
+      "STOC 2024"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2024/956"
+      }
+    ]
+  },
+  {
+    "id": "one-query-lower-bound",
+    "title": "A One-Query Lower Bound for Unitary Synthesis and Breaking Quantum Cryptography",
+    "authors": [
+      "Alex Lombardi",
+      "Fermi Ma",
+      "John Wright"
+    ],
+    "year": 2024,
+    "kind": "paper",
+    "venues": [
+      "STOC 2024",
+      "QIP 2024"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2023/1602"
+      }
+    ]
+  },
+  {
+    "id": "monotone-batch-np",
+    "title": "SNARGs for Monotone Policy Batch NP",
+    "authors": [
+      "Zvika Brakerski",
+      "Maya Farber Brodsky",
+      "Yael Tauman Kalai",
+      "Alex Lombardi",
+      "Omer Paneth"
+    ],
+    "year": 2023,
+    "kind": "paper",
+    "venues": [
+      "CRYPTO 2023"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2023/1050"
+      }
+    ]
+  },
+  {
+    "id": "batch-arguments",
+    "title": "Boosting Batch Arguments and RAM Delegation",
+    "authors": [
+      "Yael Tauman Kalai",
+      "Alex Lombardi",
+      "Vinod Vaikuntanathan",
+      "Daniel Wichs"
+    ],
+    "year": 2023,
+    "kind": "paper",
+    "venues": [
+      "STOC 2023"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2022/1320"
+      }
+    ]
+  },
+  {
+    "id": "quantum-advantage",
+    "title": "Quantum Advantage from Any Non-Local Game",
+    "authors": [
+      "Yael Tauman Kalai",
+      "Alex Lombardi",
+      "Vinod Vaikuntanathan",
+      "Lisa Yang"
+    ],
+    "year": 2023,
+    "kind": "paper",
+    "venues": [
+      "STOC 2023"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2022/400"
+      }
+    ]
+  },
+  {
+    "id": "ddh-snargs",
+    "title": "SNARGs and PPAD Hardness from the Decisional Diffie-Hellman Assumption",
+    "authors": [
+      "Yael Tauman Kalai",
+      "Alex Lombardi",
+      "Vinod Vaikuntanathan"
+    ],
+    "year": 2023,
+    "kind": "paper",
+    "venues": [
+      "EUROCRYPT 2023"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2022/1409"
+      }
+    ]
+  },
+  {
+    "id": "ppad-lwe",
+    "title": "PPAD is as Hard as LWE and Iterated Squaring",
+    "authors": [
+      "Nir Bitansky",
+      "Arka Rai Choudhuri",
+      "Justin Holmgren",
+      "Chethan Kamath",
+      "Alex Lombardi",
+      "Omer Paneth",
+      "Ron D. Rothblum"
+    ],
+    "year": 2022,
+    "kind": "paper",
+    "venues": [
+      "TCC 2022"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2022/1272"
+      }
+    ]
+  },
+  {
+    "id": "pq-insecurity",
+    "title": "Post-Quantum Insecurity from LWE",
+    "authors": [
+      "Alex Lombardi",
+      "Ethan Mook",
+      "Willy Quach",
+      "Daniel Wichs"
+    ],
+    "year": 2022,
+    "kind": "paper",
+    "venues": [
+      "TCC 2022"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2022/869"
+      }
+    ]
+  },
+  {
+    "id": "pq-zero-knowledge",
+    "title": "Post-Quantum Zero Knowledge, Revisited (or: How to Do Quantum Rewinding Undetectably)",
+    "authors": [
+      "Alex Lombardi",
+      "Fermi Ma",
+      "Nicholas Spooner"
+    ],
+    "year": 2022,
+    "kind": "paper",
+    "venues": [
+      "FOCS 2022",
+      "QIP 2023"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2021/1543"
+      }
+    ]
+  },
+  {
+    "id": "verification-quantum",
+    "title": "Succinct Classical Verification of Quantum Computation",
+    "authors": [
+      "James Bartusek",
+      "Yael Tauman Kalai",
+      "Alex Lombardi",
+      "Fermi Ma",
+      "Giulio Malavolta",
+      "Vinod Vaikuntanathan",
+      "Thomas Vidick",
+      "Lisa Yang"
+    ],
+    "year": 2022,
+    "kind": "paper",
+    "venues": [
+      "CRYPTO 2022"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2022/857"
+      }
+    ]
+  },
+  {
+    "id": "shift-hiding",
+    "title": "Correlation-Intractable Hash Functions via Shift-Hiding",
+    "authors": [
+      "Alex Lombardi",
+      "Vinod Vaikuntanathan"
+    ],
+    "year": 2022,
+    "kind": "paper",
+    "venues": [
+      "ITCS 2022"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2020/1378"
+      }
+    ]
+  },
+  {
+    "id": "fiat-shamir-hash",
+    "title": "Does Fiat-Shamir Require a Cryptographic Hash Function?",
+    "authors": [
+      "Yilei Chen",
+      "Alex Lombardi",
+      "Fermi Ma",
+      "Willy Quach"
+    ],
+    "year": 2021,
+    "kind": "paper",
+    "venues": [
+      "CRYPTO 2021"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2020/915"
+      }
+    ]
+  },
+  {
+    "id": "fiat-shamir-codes",
+    "title": "Fiat-Shamir via List-Recoverable Codes (or: Parallel Repetition of GMW is not Zero-Knowledge)",
+    "authors": [
+      "Justin Holmgren",
+      "Alex Lombardi",
+      "Ron D. Rothblum"
+    ],
+    "year": 2021,
+    "kind": "paper",
+    "venues": [
+      "STOC 2021"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2021/286"
+      }
+    ]
+  },
+  {
+    "id": "repeated-squaring",
+    "title": "Fiat-Shamir for Repeated Squaring with Applications to PPAD-Hardness and VDFs",
+    "authors": [
+      "Alex Lombardi",
+      "Vinod Vaikuntanathan"
+    ],
+    "year": 2020,
+    "kind": "paper",
+    "venues": [
+      "CRYPTO 2020"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2020/772"
+      }
+    ]
+  },
+  {
+    "id": "zapr",
+    "title": "Statistical ZAPR Arguments from Bilinear Maps",
+    "authors": [
+      "Alex Lombardi",
+      "Vinod Vaikuntanathan",
+      "Daniel Wichs"
+    ],
+    "year": 2020,
+    "kind": "paper",
+    "venues": [
+      "EUROCRYPT 2020"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2020/256"
+      }
+    ]
+  },
+  {
+    "id": "middle-product-lwe",
+    "title": "Lattice Trapdoors and IBE from Middle-Product LWE",
+    "authors": [
+      "Alex Lombardi",
+      "Vinod Vaikuntanathan",
+      "Thuy Duong Vuong"
+    ],
+    "year": 2019,
+    "kind": "paper",
+    "venues": [
+      "TCC 2019"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2019/1067"
+      }
+    ]
+  },
+  {
+    "id": "designated-verifier-nizks",
+    "title": "New Constructions of Reusable Designated-Verifier NIZKs",
+    "authors": [
+      "Alex Lombardi",
+      "Willy Quach",
+      "Ron D. Rothblum",
+      "Daniel Wichs",
+      "David Wu"
+    ],
+    "year": 2019,
+    "kind": "paper",
+    "venues": [
+      "CRYPTO 2019"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2019/242"
+      }
+    ]
+  },
+  {
+    "id": "fiat-shamir-practice-theory",
+    "title": "Fiat-Shamir: From Practice to Theory",
+    "authors": [
+      "Ran Canetti",
+      "Yilei Chen",
+      "Justin Holmgren",
+      "Alex Lombardi",
+      "Guy N. Rothblum",
+      "Ron D. Rothblum",
+      "Daniel Wichs"
+    ],
+    "year": 2019,
+    "kind": "paper",
+    "venues": [
+      "STOC 2019"
+    ],
+    "links": [
+      {
+        "label": "Part I: Fiat-Shamir from Simpler Assumptions",
+        "url": "https://eprint.iacr.org/2018/1004"
+      },
+      {
+        "label": "Part II: NIZK and Correlation Intractability from Circular-Secure FHE",
+        "url": "https://eprint.iacr.org/2018/1248"
+      },
+      {
+        "label": "Conference proceedings",
+        "url": "https://dl.acm.org/doi/10.1145/3313276.3316380"
+      }
+    ]
+  },
+  {
+    "id": "succinct-garbling",
+    "title": "Succinct Garbling Schemes from Functional Encryption through a Local Simulation Paradigm",
+    "authors": [
+      "Prabhanjan Ananth",
+      "Alex Lombardi"
+    ],
+    "year": 2018,
+    "kind": "paper",
+    "venues": [
+      "TCC 2018"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2018/759"
+      }
+    ]
+  },
+  {
+    "id": "strong-owf-hashing",
+    "title": "Cryptographic Hashing from Strong One-Way Functions",
+    "authors": [
+      "Justin Holmgren",
+      "Alex Lombardi"
+    ],
+    "year": 2018,
+    "kind": "paper",
+    "venues": [
+      "FOCS 2018"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2018/385"
+      }
+    ]
+  },
+  {
+    "id": "anonymous-ibe",
+    "title": "Anonymous IBE, Leakage Resilience, and Circular Security from New Assumptions",
+    "authors": [
+      "Zvika Brakerski",
+      "Alex Lombardi",
+      "Gil Segev",
+      "Vinod Vaikuntanathan"
+    ],
+    "year": 2018,
+    "kind": "paper",
+    "venues": [
+      "EUROCRYPT 2018"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2017/967"
+      }
+    ]
+  },
+  {
+    "id": "prg-locality",
+    "title": "Limits on the Locality of Pseudorandom Generators and Applications to Indistinguishability Obfuscation",
+    "authors": [
+      "Alex Lombardi",
+      "Vinod Vaikuntanathan"
+    ],
+    "year": 2017,
+    "kind": "paper",
+    "venues": [
+      "TCC 2017"
+    ],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2017/301"
+      }
+    ]
+  },
+  {
+    "id": "nullstellensatz",
+    "title": "Counterexamples to the Low-Norm Nullstellensatz Hypothesis",
+    "authors": [
+      "Alex Lombardi"
+    ],
+    "year": 2026,
+    "kind": "manuscript",
+    "venues": [],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2026/1114"
+      }
+    ]
+  },
+  {
+    "id": "publicly-verifiable-wi",
+    "title": "2-Message Publicly Verifiable WI from (Subexponential) LWE",
+    "authors": [
+      "Alex Lombardi",
+      "Vinod Vaikuntanathan",
+      "Daniel Wichs"
+    ],
+    "year": 2019,
+    "kind": "manuscript",
+    "venues": [],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2019/808"
+      }
+    ]
+  },
+  {
+    "id": "key-agreement-commitments",
+    "title": "A Note on Key Agreement and Non-Interactive Commitments",
+    "authors": [
+      "Alex Lombardi",
+      "Luke Schaeffer"
+    ],
+    "year": 2019,
+    "kind": "manuscript",
+    "venues": [],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2019/279"
+      }
+    ]
+  },
+  {
+    "id": "goldreich-prg",
+    "title": "Minimizing the Complexity of Goldreich's Pseudorandom Generator",
+    "authors": [
+      "Alex Lombardi",
+      "Vinod Vaikuntanathan"
+    ],
+    "year": 2017,
+    "kind": "manuscript",
+    "venues": [],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2017/277"
+      }
+    ]
+  },
+  {
+    "id": "phd-thesis",
+    "title": "Provable Instantiations of Correlation Intractability and the Fiat-Shamir Heuristic",
+    "authors": [
+      "Alex Lombardi"
+    ],
+    "year": 2022,
+    "kind": "thesis",
+    "venues": [],
+    "links": [
+      {
+        "label": "Thesis",
+        "url": "https://dspace.mit.edu/bitstream/handle/1721.1/147579/Lombardi-alexjl-PhD-EECS-2022-thesis.pdf?isAllowed=y&sequence=1"
+      }
+    ],
+    "note": "PhD thesis"
+  },
+  {
+    "id": "masters-thesis",
+    "title": "Low Complexity Pseudorandom Generators and Indistinguishability Obfuscation",
+    "authors": [
+      "Alex Lombardi"
+    ],
+    "year": 2018,
+    "kind": "thesis",
+    "venues": [],
+    "links": [
+      {
+        "label": "Thesis",
+        "url": "https://dspace.mit.edu/handle/1721.1/118056"
+      }
+    ],
+    "note": "Master's thesis"
+  }
+]

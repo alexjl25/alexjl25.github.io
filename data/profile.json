@@ -1,0 +1,30 @@
+{
+  "name": "Alex Lombardi",
+  "position": "Assistant Professor of Computer Science",
+  "institution": "Princeton University",
+  "institution_url": "https://www.cs.princeton.edu/people/profile/al2201",
+  "email": "alex.lombardi@princeton.edu",
+  "portrait": "assets/portrait.png",
+  "bio": [
+    "I am an assistant professor of computer science at Princeton University. My research focuses on the theory and foundations of cryptography, both classical and quantum, and more broadly on theoretical computer science.",
+    "Previously, I was a Simons–Berkeley postdoctoral fellow hosted by Shafi Goldwasser. I received my PhD in computer science from MIT, advised by Vinod Vaikuntanathan."
+  ],
+  "prospective": "Prospective students interested in cryptography (classical or quantum) are encouraged to apply to our PhD program.",
+  "apply_url": "https://gradschool.princeton.edu/admission-onboarding/apply",
+  "links": [
+    {
+      "label": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=DGhtIxUAAAAJ"
+    },
+    {
+      "label": "DBLP",
+      "url": "https://dblp.org/pid/198/8376.html"
+    },
+    {
+      "label": "Cryptology ePrint Archive",
+      "url": "https://eprint.iacr.org/"
+    }
+  ],
+  "dblp_xml": "https://dblp.org/pid/198/8376.xml",
+  "source_url": "https://sites.google.com/view/alex-lombardi/home"
+}

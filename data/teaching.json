@@ -1,0 +1,51 @@
+[
+  {
+    "year": 2026,
+    "term": "Fall",
+    "code": "COS 433",
+    "title": "Cryptography",
+    "url": "https://princeton-cos-433.github.io/"
+  },
+  {
+    "year": 2025,
+    "term": "Fall",
+    "code": "COS 433",
+    "title": "Cryptography",
+    "url": "https://sites.google.com/view/alex-lombardi/home/cos-433-fall-2025-princeton"
+  },
+  {
+    "year": 2025,
+    "term": "Spring",
+    "code": "COS 598D",
+    "title": "Cryptographic Proofs",
+    "url": "https://sites.google.com/view/alex-lombardi/home/cos-598d-spring-2025-princeton"
+  },
+  {
+    "year": 2024,
+    "term": "Fall",
+    "code": "COS 433/533",
+    "title": "Cryptography",
+    "url": "https://sites.google.com/view/alex-lombardi/home/cos-433533-fall-2024-princeton"
+  },
+  {
+    "year": 2023,
+    "term": "Fall",
+    "code": "COS 533",
+    "title": "Advanced Cryptography",
+    "url": "https://sites.google.com/view/alex-lombardi/home/cos-533-fall-2023-princeton"
+  },
+  {
+    "year": 2019,
+    "term": "Fall",
+    "code": "6.876",
+    "title": "Advanced Topics in Cryptography (Cryptographic Proofs)",
+    "url": "https://sites.google.com/view/alex-lombardi/home/6-876-fall-2019-mit"
+  },
+  {
+    "year": 2018,
+    "term": "Spring",
+    "code": "6.875",
+    "title": "Cryptography and Cryptanalysis (TA)",
+    "url": "https://stellar.mit.edu/S/course/6/sp18/6.875/index.html"
+  }
+]
