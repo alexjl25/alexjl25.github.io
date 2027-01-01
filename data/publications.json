@@ -1,5 +1,23 @@
 [
   {
+    "id": "near-optimal-one-way-functions-direct-product-hardness",
+    "title": "Near-Optimal One-Way Functions, Direct Product Hardness and Hash Functions from iO and NP versus coNP",
+    "authors": [
+      "Rahul Ilango",
+      "Alex Lombardi",
+      "Yaxin Tu"
+    ],
+    "year": 2026,
+    "kind": "paper",
+    "venues": [],
+    "links": [
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2026/3715"
+      }
+    ]
+  },
+  {
     "id": "lazy-sampling",
     "title": "Quantum Lazy Sampling and Path Recording for Any Group",
     "authors": [
@@ -9,14 +27,25 @@
       "Barak Nehoran",
       "John Wright"
     ],
-    "year": 2026,
+    "year": 2027,
     "kind": "paper",
-    "venues": [],
+    "venues": [
+      "QIP 2027"
+    ],
     "links": [
       {
         "label": "arXiv",
         "url": "https://arxiv.org/abs/2606.30281"
+      },
+      {
+        "label": "ePrint",
+        "url": "https://eprint.iacr.org/2026/1510"
       }
+    ],
+    "arxiv_categories": [
+      "cs.CC",
+      "cs.CR",
+      "quant-ph"
     ]
   },
   {

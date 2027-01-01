@@ -23,8 +23,6 @@ main { max-width: 1120px; padding: 0 38px 64px; margin: auto; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 56px; align-items: start; padding: 62px 0 50px; max-width: 100%; }
 h1,h2,h3,p { margin-top: 0; }
 h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.9rem, 7vw, 4.2rem); font-weight: 400; line-height: 1.05; margin-bottom: 15px; letter-spacing: -.047em; }
-.position { font-size: 1.06rem; font-weight: 600; margin-bottom: 24px; color: var(--accent); }
-.position a { text-decoration: none; }
 .bio p { max-width: 730px; margin-bottom: 12px; }
 .portrait { width: 100%; border-radius: 3px; display: block; height: auto; margin-top: 8px; }
 .contact { display: flex; flex-wrap: wrap; gap: 9px 17px; margin-top: 24px; font-size: .89rem; }
@@ -59,7 +57,14 @@ select { padding: 7px 9px; max-width: 100%; }
 .paper-meta { display: flex; gap: 5px 13px; flex-wrap: wrap; align-items: baseline; font-size: .84rem; }
 .venue { font-weight: 600; color: #3e4b58; }
 .preprint { font-style: italic; color: var(--muted); font-weight: 400; }
-.paper-link { font-weight: 500; }
+.paper-link { font-weight: 500; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; }
+.paper-link:hover { text-decoration: underline; }
+.file-icon { display: inline-block; width: 12px; height: 15px; border: 1.3px solid currentColor; border-radius: 2px; position: relative; flex: none; }
+.file-icon::after { content: ""; position: absolute; top: -1px; right: -1px; width: 5px; height: 5px; border-left: 1px solid currentColor; border-bottom: 1px solid currentColor; background: var(--paper); }
+.paper-abstract { color: var(--muted); font-size: .88rem; margin-top: 8px; }
+.paper-abstract summary { cursor: pointer; color: var(--accent); font-weight: 500; width: fit-content; }
+.paper-abstract summary:focus-visible { outline: 2px solid #477eae; outline-offset: 3px; }
+.paper-abstract p { margin: 7px 0 3px; padding: 9px 0 9px 12px; border-left: 2px solid var(--line); line-height: 1.65; color: var(--ink); overflow-wrap: anywhere; }
 .paper-note { color: var(--muted); font-size: .84rem; margin: 6px 0 0; }
 .course-row { display: grid; grid-template-columns: 110px minmax(0,1fr); gap: 26px; padding: 11px 0; border-bottom: 1px solid var(--line); }
 .course-row:last-child { border: 0; }
@@ -80,7 +85,6 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding: 22px 3
   .hero-top { grid-column: 1; grid-row: 1; }
   .portrait { grid-column: 2; grid-row: 1; margin-top: 3px; }
   .bio, .contact { grid-column: 1 / -1; }
-  .position { margin-bottom: 0; font-size: .95rem; }
   h1 { font-size: clamp(2.12rem, 8.6vw, 3.2rem); margin-bottom: 12px; }
   .contact { margin-top: 0; }
   .content-section { padding: 27px 0; }

@@ -43,16 +43,45 @@ The above conference is an **example, not a claimed decision**. Use the paper's 
 
 ### Find updates automatically
 
-The source is the verified DBLP profile, <https://dblp.org/pid/198/8376.html>. It is useful once public bibliographic records exist, but **it cannot detect a confidential acceptance or reliably see a decision before proceedings metadata appears**.
+The daily **Synchronize preprints and QIP talks** workflow (`.github/workflows/publications.yml`) checks the public arXiv categories `quant-ph`, `cs.CR`, `cs.CC`, and `cs.DS`, the Cryptology ePrint Archive, and official QIP accepted-talk lists. It imports new papers from 2026 on, matches the author name, and fills missing abstracts and arXiv categories on existing records. It preserves curated venues, notes and titles. Multiple copies of the same paper remain in the data, but the site shows one PDF link: arXiv for `quant-ph` papers, ePrint otherwise, with fallback to whichever source exists. The workflow commits validated changes and triggers a Pages deploy.
+
+Preview updates locally (no writes by default):
+
+```sh
+python3 preprints.py
+python3 qip.py
+```
+
+Append `--apply` to write changes. `preprints.py --since 2020` can discover older papers as well. Possible renamed papers, mismatched authors, and unmatched QIP talks are logged for review, not blindly added. QIP uses the verified 2027 accepted-talk HTML format, including plenary and contributed talks but not posters. It checks the current and upcoming conference from 2027 onward; if a future conference uses a different site or format, set `--year YEAR --url URL` or adjust the parser. After publishing, use the GitHub Actions log to check whether the remote sources are responding and what was imported. Abstracts are shown only once metadata has been fetched successfully.
+
+DBLP is a separate weekly review workflow, using the verified profile <https://dblp.org/pid/198/8376.html>. It cannot detect confidential acceptances or reliably detect decisions before proceedings metadata appears.
 
 ```sh
 python3 manage.py sync-dblp --since 2026
 python3 manage.py sync-dblp --since 2026 --include-new --apply
 ```
 
-Without `--apply`, synchronization only prints suggestions. Exact normalized-title and author matches can receive a new venue; unfamiliar titles remain suggestions unless `--include-new` is used. Review the resulting changes (especially renamed papers, missing or reordered metadata, manuscripts, and conference/workshop names) before deploying. The script intentionally does not replace existing ePrint/arXiv links, manually curated notes, or coauthors automatically.
+Without `--apply`, synchronization only prints suggestions. Exact normalized-title and author matches can receive a new venue; unfamiliar titles remain suggestions unless `--include-new` is used. Review changes before deploying. The `.github/workflows/dblp.yml` workflow opens a pull request, rather than automatically publishing DBLP suggestions. It requires Actions and PR creation by Actions to be permitted in repository settings.
 
-An optional GitHub workflow `.github/workflows/dblp.yml` runs weekly and opens a pull request containing proposed changes, rather than automatically publishing them. It requires a GitHub repository with Actions and PR creation by Actions permitted. The workflow can also be manually run. No repository, publishing credentials, or hosting have been configured yet.
+### Sync a local checkout with GitHub
+
+Pull before editing, because automated publication updates may already have been committed remotely:
+
+```sh
+cd "$HOME/Documents/ChatGPT/Academic Web Site"
+git pull --ff-only
+```
+
+After editing, commit and push:
+
+```sh
+git add .
+git commit -m "Update academic website"
+git pull --rebase
+git push
+```
+
+If Git reports a merge conflict, stop and inspect it rather than force-pushing. GitHub Pages automatically deploys updates to `main`.
 
 
 ## Deploy to GitHub Pages (recommended)

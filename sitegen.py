@@ -59,9 +59,45 @@ def anchor(label, url, css=""):
     return f'<a href="{e(url)}"{f" class={chr(34)}{e(css)}{chr(34)}" if css else ""}>{e(label)}</a>'
 
 
-def render_paper(paper, author_links, owner):
+def preferred_link(paper):
+    """Select a single public paper link, favoring arXiv for quantum papers."""
     links = paper["links"]
-    title = anchor(paper["title"], links[0]["url"]) if len(links) == 1 else e(paper["title"])
+    quantum = "quant-ph" in paper.get("arxiv_categories", [])
+    def source(link):
+        host = urlparse(link["url"]).hostname or ""
+        if host in {"arxiv.org", "www.arxiv.org"}:
+            return "arXiv"
+        if host in {"eprint.iacr.org", "ia.cr"}:
+            return "ePrint"
+        return "other"
+    order = ["arXiv", "ePrint", "other"] if quantum else ["ePrint", "arXiv", "other"]
+    return min(links, key=lambda link: order.index(source(link)))
+
+
+def render_pdf_link(paper):
+    link = preferred_link(paper)
+    url = link["url"]
+    parts = urlparse(url)
+    host = parts.hostname or ""
+    is_pdf = parts.path.lower().endswith(".pdf")
+    source = link["label"]
+    if host in {"arxiv.org", "www.arxiv.org"} and parts.path.startswith(("/abs/", "/pdf/")):
+        url = "https://arxiv.org/pdf/" + parts.path.split("/", 2)[2].removesuffix(".pdf")
+        is_pdf = True
+        source = "arXiv"
+    elif host in {"eprint.iacr.org", "ia.cr"}:
+        url = "https://eprint.iacr.org" + parts.path.rstrip("/").removesuffix(".pdf") + ".pdf"
+        is_pdf = True
+        source = "ePrint" if source == "ePrint" else source
+    label = "PDF" if is_pdf else "Paper"
+    description = f"{label} — {source}: {paper['title']}"
+    return (f'<a class="paper-link {"pdf-link" if is_pdf else "source-link"}" href="{e(url)}" '
+            f'title="{e(description)}" aria-label="{e(description)}">'
+            f'<span class="file-icon" aria-hidden="true"></span>{label}</a>')
+
+
+def render_paper(paper, author_links, owner):
+    title = e(paper["title"])
     author_html = ", ".join(
         f'<span class="self-author">{e(name)}</span>' if name == owner
         else anchor(name, author_links[name]) if name in author_links else e(name)
@@ -73,13 +109,15 @@ def render_paper(paper, author_links, owner):
         venue = '<span class="venue preprint">Preprint</span>'
     else:
         venue = ""
-    link_html = "".join(anchor(link["label"], link["url"], "paper-link") for link in links)
+    link_html = render_pdf_link(paper)
+    abstract = ('<details class="paper-abstract"><summary>Abstract</summary>'
+                f'<p>{e(paper["abstract"])}</p></details>') if paper.get("abstract") else ""
     note = f'<p class="paper-note">{e(paper["note"])}</p>' if paper.get("note") else ""
     return (
         f'<article class="paper" id="{e(paper["id"])}" data-kind="{e(paper["kind"])}" '
         f'data-year="{paper["year"]}" data-preprint="{str(not paper["venues"]).lower()}">'
         f'<h4 class="paper-title">{title}</h4><p class="paper-authors">{author_html}</p>'
-        f'<div class="paper-meta">{venue}{link_html}</div>{note}</article>'
+        f'<div class="paper-meta">{venue}{link_html}</div>{note}{abstract}</article>'
     )
 
 
@@ -140,8 +178,7 @@ def build(output=PUBLIC):
   <main id="home">
     <section class="hero" aria-labelledby="name">
       <div class="hero-copy">
-        <div class="hero-top"><h1 id="name">{e(profile['name'])}</h1>
-        <p class="position">{e(profile['position'])}, {anchor(profile['institution'], profile['institution_url'])}</p></div>
+        <div class="hero-top"><h1 id="name">{e(profile['name'])}</h1></div>
         <div class="bio">{paragraphs}<p>{prospective}</p></div>
         <div class="contact">{''.join(contact)}</div>
       </div>
