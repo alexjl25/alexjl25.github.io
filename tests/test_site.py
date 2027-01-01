@@ -41,6 +41,7 @@ class SiteTests(unittest.TestCase):
             self.assertEqual(result.count('<article class="paper"'), len(actual_papers))
             self.assertIn(sitegen.e(actual_papers[0]["title"]), result)
             self.assertIn('id="publications"', result)
+            self.assertNotIn('id="paper-count"', result)
             self.assertIn('id="teaching"', result)
             self.assertIn('id="service"', result)
             self.assertTrue((dest / "assets" / "portrait.png").exists())

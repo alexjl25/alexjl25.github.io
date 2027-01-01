@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from html import escape
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 import json
@@ -96,9 +97,10 @@ def render_pdf_link(paper):
     source = link["label"]
     label = "PDF" if is_pdf else "Paper"
     description = f"{label} — {source}: {paper['title']}"
+    icon = ('<span class="pdf-icon" aria-hidden="true"><span>PDF</span></span>' if is_pdf
+            else '<span class="file-icon" aria-hidden="true"></span>Paper')
     return (f'<a class="paper-link {"pdf-link" if is_pdf else "source-link"}" href="{e(url)}" '
-            f'title="{e(description)}" aria-label="{e(description)}">'
-            f'<span class="file-icon" aria-hidden="true"></span>{label}</a>')
+            f'title="{e(description)}" aria-label="{e(description)}">{icon}</a>')
 
 
 # Protect TeX from the Markdown formatter. The original expression remains
@@ -197,10 +199,60 @@ def render_paper(paper, author_links, owner):
     )
 
 
+def submission_date(value):
+    """Strict ISO date from source metadata; don't manufacture day/month values."""
+    if not value or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(value)):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def preprint_order_key(paper):
+    """Earliest known original posting, never an update or discovery date.
+
+    If the full date is not yet known, the archive identifier supplies a
+    year (ePrint) or month (arXiv) and an in-archive sequence tie-breaker.
+    Exact dates take precedence over unknown day/month in the same period.
+    """
+    evidence = []
+    for link in paper['links']:
+        actual = submission_date(link.get('submitted'))
+        if actual:
+            evidence.append((actual.year, actual.month, actual.day, 0))
+            continue
+        parts = urlparse(link['url'])
+        if parts.hostname in {'arxiv.org', 'www.arxiv.org'}:
+            m = re.search(r'/(\d{2})(\d{2})\.(\d{4,5})(?:v\d+)?(?:\.pdf)?$', parts.path)
+            if m and 1 <= int(m[2]) <= 12:
+                evidence.append((2000 + int(m[1]), int(m[2]), 0, int(m[3])))
+        elif parts.hostname in {'eprint.iacr.org', 'ia.cr'}:
+            m = re.fullmatch(r'/(\d{4})/(\d+)(?:\.pdf)?/?', parts.path)
+            if m:
+                evidence.append((int(m[1]), 0, 0, int(m[2])))
+    if not evidence:
+        return (paper['year'], 0, 0, 0)
+    earliest_year = min(k[0] for k in evidence)
+    same_year = [k for k in evidence if k[0] == earliest_year]
+    known_months = [k for k in same_year if k[1]]
+    if not known_months:
+        return min(same_year)
+    earliest_month = min(k[1] for k in known_months)
+    same_month = [k for k in known_months if k[1] == earliest_month]
+    return min([k for k in same_month if k[2]] or same_month)
+
+
+def publication_order_key(paper):
+    # The displayed/curated year is the primary key, intentionally taking
+    # precedence over the underlying preprint date for conference papers.
+    return (paper['year'], *preprint_order_key(paper))
+
+
 def render_pubs(papers, authors, owner):
     sections = []
     for kind, heading in [("paper", "Conference publications and preprints"), ("manuscript", "Manuscripts"), ("thesis", "Theses")]:
-        items = [p for p in papers if p["kind"] == kind]
+        items = sorted((p for p in papers if p["kind"] == kind), key=publication_order_key, reverse=True)
         if not items:
             continue
         groups = []
@@ -271,7 +323,6 @@ def build(output=PUBLIC):
       <div class="pub-controls" hidden>
         <label class="search"><span aria-hidden="true" class="search-icon">⌕</span><input id="paper-search" type="search" aria-label="Search publications" placeholder="Search title, author, venue, year…"></label>
         <select id="paper-filter" aria-label="Filter publications"><option value="all">All publications</option><option value="paper">Conference papers &amp; preprints</option><option value="preprint">Preprints only</option><option value="manuscript">Manuscripts</option><option value="thesis">Theses</option></select>
-        <span id="paper-count" class="count" aria-live="polite"></span>
       </div>
       <p id="no-results" hidden>No publications match your search.</p>
       {render_pubs(papers, authors, profile['name'])}

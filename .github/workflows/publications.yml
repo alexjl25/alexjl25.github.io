@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - preprints.py
+      - pdf_abstracts.py
+      - data/legacy_metadata_abstract_hashes.json
       - qip.py
       - .github/workflows/publications.yml
 permissions:
@@ -19,18 +21,18 @@ jobs:
   sync:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Enable PDF abstract fallback
+      - name: Enable PDF-primary abstract extraction
         continue-on-error: true
         run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
       - name: Discover arXiv and ePrint papers
         continue-on-error: true
-        run: python preprints.py --apply --pdf-fallback
+        run: python preprints.py --apply
       - name: Find QIP accepted talks
         continue-on-error: true
         run: python qip.py --apply

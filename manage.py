@@ -61,10 +61,13 @@ def canonical_url(url):
     return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, parts.query, ""))
 
 
-def request_bytes(url):
+def request_bytes(url, max_bytes=12_000_000):
     req = urllib.request.Request(url, headers={"User-Agent": "AcademicSite/1.0 (publication metadata import)"})
     with urllib.request.urlopen(req, timeout=25) as response:
-        return response.read(12_000_000)
+        data = response.read(max_bytes + 1)
+        if len(data) > max_bytes:
+            raise ValueError(f"Response exceeds {max_bytes} bytes: {url}")
+        return data
 
 
 class CitationMeta(HTMLParser):
