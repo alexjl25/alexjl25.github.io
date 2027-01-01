@@ -43,20 +43,60 @@ The above conference is an **example, not a claimed decision**. Use the paper's 
 
 ### Find updates automatically
 
-The daily **Synchronize preprints and QIP talks** workflow (`.github/workflows/publications.yml`) checks the public arXiv categories `quant-ph`, `cs.CR`, `cs.CC`, and `cs.DS`, the Cryptology ePrint Archive, and official QIP accepted-talk lists. It imports new papers from 2026 on, matches the author name, and fills missing abstracts and arXiv categories on existing records. It preserves curated venues, notes and titles. Multiple copies of the same paper remain in the data, but the site shows one PDF link: arXiv for `quant-ph` papers, ePrint otherwise, with fallback to whichever source exists. The workflow commits validated changes and triggers a Pages deploy. Papers are grouped by their conference year (or preprint year without a venue), then ordered newest first within that year using the earliest known arXiv submission or ePrint received date. Dates are stored per link in `submitted`, so revisions, discovery order, and later cross-posts cannot make an older paper look newer. Until a date is fetched, the archive identifiers provide approximate ordering. **Abstracts are PDF-primary.** The updater downloads the same preferred PDF linked on the website, extracts its actual abstract with Poppler, and checks the metadata against it. If normalized visible text matches, it retains the author's richer TeX. If the wording differs, it uses the extracted PDF wording and restores only matching formula spans. When the complete text agrees except for lost subscript/superscript layout, the original TeX can be retained with a math-review status; unambiguously changed numbers/operators are not silently replaced with metadata. Unreliable extraction (or unavailable PDFs) leaves metadata as an explicitly unverified fallback. Formula layout and PDF text extraction are not perfect, so inspect logged `math_review` and `unreliable` cases. The updater stores `abstract_source`, `abstract_origin`, and an `abstract_pdf` record with the PDF URL, check date, revision, SHA-256 (when fetched), and status. It checks the 34 known imported legacy abstracts once, and does not overwrite explicitly manual or unrecognized untagged abstracts. The combined two-part publication and theses are skipped rather than given an unrelated abstract. Source revisions or a changed preferred link trigger a new check; successful unchanged PDFs are rechecked every 30 days and review/failure cases every 7 days.
+When enabled, **Synchronize preprints and QIP talks** (`.github/workflows/publications.yml`) runs daily on `main`. It checks arXiv categories `quant-ph`, `cs.CR`, `cs.CC` and `cs.DS`, reads the [official ePrint Atom feed](https://eprint.iacr.org/rss/atom.xml) once, and checks official QIP talk lists. The updater filters the feed for Alex Lombardi locally. It makes **no direct ePrint PDF requests** and does not crawl search results or individual paper pages. The feed covers recent additions and revisions, so older ePrint-only papers may need to be added individually.
 
-Preview updates locally (no writes by default):
+The updater adds new papers from 2026 onward by default and enriches existing records from any year. It preserves curated titles, venues and notes. Check the Actions logs for author mismatches, possible renamed papers, unmatched talks and abstract warnings. The workflow runs tests and builds the site before committing publication data, new excerpts in `assets/abstracts/` and any outstanding checks in `data/mirror_checks.json`. Only publication or excerpt changes trigger a Pages deployment.
+
+The website shows one PDF icon per paper, preferring arXiv for `quant-ph` papers and ePrint otherwise, with a fallback to the available source. The abstract can come from a different copy of the same paper. Conference year takes precedence over preprint year. Within each year, the site sorts newest first using the earliest known posting date across linked archives. The Atom publication date fills a missing ePrint date while preserving an existing received date. Archive identifiers provide an approximate order when dates are missing.
+
+Preview changes locally with the following commands. Append `--apply` to save changes and rebuild.
 
 ```sh
-python3 preprints.py                 # PDF-primary; requires pdftotext (Poppler)
-python3 preprints.py --refresh-pdfs   # force all eligible PDF checks
-python3 preprints.py --skip-pdf       # metadata-only preview
+python3 preprints.py --source arxiv                 # arXiv discovery and eligible arXiv PDFs
+python3 preprints.py --source arxiv --refresh-pdfs  # ignore the arXiv PDF check cache
+python3 preprints.py --source eprint --skip-pdf     # one Atom metadata request
+python3 preprints.py --sync-mirrors                 # all pending Open Cryptology reports
 python3 qip.py
 ```
 
-Append `--apply` to write changes. `preprints.py --since 2020` can discover older papers as well. Possible renamed papers, mismatched authors, and unmatched QIP talks are logged for review, not blindly added. QIP uses the verified 2027 accepted-talk HTML format, including plenary and contributed talks but not posters. It checks the current and upcoming conference from 2027 onward; if a future conference uses a different site or format, set `--year YEAR --url URL` or adjust the parser. After publishing, use the GitHub Actions log to check whether the remote sources are responding and what was imported. Abstracts from successful PDF checks become the primary version; an existing metadata abstract can remain visible as a clearly recorded fallback when a PDF cannot be checked.
+The default `python3 preprints.py` checks both archives. Follow [ePrint's once-daily feed guidance](https://eprint.iacr.org/rss) and use `--source arxiv` for extra runs. The `--source` option controls metadata discovery. Use `--skip-pdf` to also skip checking existing arXiv PDFs. Lowering `--since` changes the year cutoff for papers returned by the sources. It cannot extend the Atom feed's history.
+
+Manual runs of the GitHub workflow normally check arXiv, Open Cryptology and QIP. The optional `refresh_pdfs` input ignores cached arXiv checks. Supplying `mirror_paper` limits the run to that publication ID. Manual runs apply changes. For a preview, use the local commands.
+
+QIP checks the current and upcoming conference from 2027 onward and recognizes plenary and contributed talks, excluding posters. If a future conference changes the 2027 page format, set `--year YEAR --url URL` or adjust the parser.
+
+### Import PDF abstracts
+
+Install Poppler for local PDF imports (`pdftotext` for text and `pdftoppm` for typeset excerpts). GitHub Actions installs it automatically. Scheduled PDF imports use arXiv and [Open Cryptology](https://opencryptology.org/), an independent mirror.
+
+**Automatic mirror checks.** Each scheduled or ordinary manual run checks all pending reports in sequence. The same operation runs locally with `python3 preprints.py --sync-mirrors --apply`. This command contacts Open Cryptology only. It checks publications already attributed to Alex Lombardi with a single preferred ePrint report. It skips `quant-ph`, theses, multi-part entries, manual abstracts and successfully processed copies with unchanged revisions and intact excerpts.
+
+The importer preserves existing abstracts for missing or rejected reports and checks their metadata again on the next run. It records unresolved reports in `data/mirror_checks.json` and skips downloading a previously rejected PDF if the file hash and linked revision are unchanged. The single-paper command below can recheck a rejected file after a correction. Rate limits, access denials and network failures stop further requests for that run while preserving completed imports.
+
+**Local files.** Put the published copies in a folder outside the website repository. Name each file after its archive identifier, preserving leading zeros, for example `eprint-2026-006.pdf` or `arxiv-2612.47498.pdf`. The importer checks the first-page title against the matching publication. If using an Overleaf export, verify the revision against the publicly released paper first. A matching title alone cannot distinguish a draft from the published version.
+
+```sh
+python3 preprints.py --pdf-dir "$HOME/PublishedPapers"
+python3 preprints.py --pdf-dir "$HOME/PublishedPapers" --apply
+```
+
+This mode is entirely offline. Only the abstract data and any cropped images belong in the repository. Keep source PDFs and private drafts outside it.
+
+**One mirrored paper.** Use the exact website publication ID from `manage.py list`. The example below selects one paper with a single ePrint identifier.
+
+```sh
+python3 manage.py list
+python3 preprints.py --mirror-paper snargs-ns-pcps
+python3 preprints.py --mirror-paper snargs-ns-pcps --apply
+```
+
+Both mirror commands check the report ID, original URL, title, authors, revision information and withdrawal status. They verify each PDF against the mirror's size and SHA-256. If freshness is unknown, the importer checks the capture date against the reported revision and rejects records older than the known ePrint revision. It verifies the byline and looks for the revision date on the first page. When a typesetting date differs or is absent, it compares the printed abstract with the existing prose. The comparison checks identity only. Formulas come from the printed excerpt. Such archived copies retain `current: null` in `abstract_pdf.mirror` because a newer version may exist. A missing, stale or rejected copy never triggers an ePrint PDF download.
+
+**Verify the result.** Inspect the import log and the expanded abstract in your local preview. The updater compares the PDF wording against the archive text and can retain matching TeX. For difficult layouts it can show a cropped PNG of the typeset abstract. Review equations and crop boundaries, particularly on multi-column or multi-page abstracts. A failed extraction can leave a previously saved abstract or archive metadata in place. Check `abstract_origin`, `abstract_source`, `abstract_pdf` and any `abstract_image` in the publication record. The importer skips manually authored abstracts, theses and combined multi-part entries.
 
 **Abstract formatting:** an abstract in `data/publications.json` can contain `$...$`, `\(...\)`, `$$...$$`, or `\[...\]` math, blank lines for paragraphs, common Markdown emphasis (`*italic*`, `**bold**`, `_italic_`), inline code, HTTP(S) links, and simple LaTeX prose commands (`\emph{...}`, `\textit{...}`, `\textbf{...}`, `\texttt{...}`). Escape backslashes in JSON strings. KaTeX is loaded from a version-pinned CDN with integrity verification and typesets math when the abstract is expanded. If it cannot load or a formula uses an unsupported macro, the original TeX stays visible. Imported HTML is escaped rather than executed.
+
+### Review DBLP suggestions
 
 DBLP is a separate weekly review workflow, using the verified profile <https://dblp.org/pid/198/8376.html>. It cannot detect confidential acceptances or reliably detect decisions before proceedings metadata appears.
 

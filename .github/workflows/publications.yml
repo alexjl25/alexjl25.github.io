@@ -1,16 +1,17 @@
 name: Synchronize preprints and QIP talks
 on:
   workflow_dispatch:
+    inputs:
+      refresh_pdfs:
+        description: Recheck eligible arXiv PDFs, ignoring cached checks
+        type: boolean
+        default: false
+      mirror_paper:
+        description: Optional exact publication ID to verify from Open Cryptology (only one paper)
+        type: string
+        default: ''
   schedule:
     - cron: '19 15 * * *'
-  push:
-    branches: [main]
-    paths:
-      - preprints.py
-      - pdf_abstracts.py
-      - data/legacy_metadata_abstract_hashes.json
-      - qip.py
-      - .github/workflows/publications.yml
 permissions:
   contents: write
   actions: write
@@ -28,12 +29,28 @@ jobs:
         with:
           python-version: '3.12'
       - name: Enable PDF-primary abstract extraction
-        continue-on-error: true
-        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+        run: (command -v pdftotext && command -v pdftoppm) || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
       - name: Discover arXiv and ePrint papers
-        continue-on-error: true
-        run: python preprints.py --apply
+        continue-on-error: ${{ !inputs.mirror_paper }}
+        env:
+          REFRESH_PDFS: ${{ inputs.refresh_pdfs }}
+          MIRROR_PAPER: ${{ inputs.mirror_paper }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ -n "$MIRROR_PAPER" ]; then
+            python preprints.py --mirror-paper "$MIRROR_PAPER" --apply
+          elif [ "$EVENT" = "schedule" ]; then
+            python preprints.py --apply --source both
+          elif [ "$REFRESH_PDFS" = "true" ]; then
+            python preprints.py --source arxiv --apply --refresh-pdfs
+          else
+            python preprints.py --source arxiv --apply
+          fi
+      - name: Check all pending Open Cryptology reports
+        if: ${{ !inputs.mirror_paper }}
+        run: python preprints.py --sync-mirrors --apply
       - name: Find QIP accepted talks
+        if: ${{ !inputs.mirror_paper }}
         continue-on-error: true
         run: python qip.py --apply
       - name: Verify updates
@@ -46,14 +63,18 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if git diff --quiet -- data/publications.json; then
-            echo 'No new metadata to publish.'
+          git add data/publications.json
+          if [ -f data/mirror_checks.json ]; then git add data/mirror_checks.json; fi
+          if [ -d assets/abstracts ]; then git add assets/abstracts; fi
+          if git diff --cached --quiet; then
+            echo 'No publication or mirror check changes.'
             exit 0
           fi
+          deploy=false
+          if ! git diff --cached --quiet -- data/publications.json assets/abstracts; then deploy=true; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/publications.json
-          git commit -m 'Sync new preprints and QIP talks'
+          git commit -m 'Sync preprints, Open Cryptology abstracts and QIP talks'
           git push origin HEAD:main
           # GITHUB_TOKEN pushes don't trigger a push-based workflow.
-          gh workflow run deploy.yml --ref main
+          if [ "$deploy" = true ]; then gh workflow run deploy.yml --ref main; fi

@@ -70,6 +70,7 @@ select { padding: 7px 9px; max-width: 100%; }
 .paper-abstract summary { cursor: pointer; color: var(--accent); font-weight: 500; width: fit-content; }
 .paper-abstract summary:focus-visible { outline: 2px solid #477eae; outline-offset: 3px; }
 .abstract-body { margin: 7px 0 3px; padding: 9px 0 9px 12px; border-left: 2px solid var(--line); line-height: 1.65; color: var(--ink); overflow-wrap: break-word; min-width: 0; }
+.abstract-excerpt { display: block; width: 100%; height: auto; max-width: 720px; }
 .abstract-body p { margin: 0 0 .75em; }
 .abstract-body p:last-child { margin-bottom: 0; }
 .abstract-body .display-math { display: block; max-width: 100%; overflow-x: auto; }

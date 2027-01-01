@@ -49,6 +49,8 @@ def validate(papers, owner="Alex Lombardi"):
             parsed = urlparse(link.get("url", ""))
             if parsed.scheme not in {"https", "http"} or not parsed.netloc or not link.get("label"):
                 raise ValueError(f"{pid}: invalid link {link}")
+        if paper.get("abstract_image") and not re.fullmatch(r"abstracts/" + re.escape(pid) + r"-[0-9a-f]{12}\.png", paper["abstract_image"]):
+            raise ValueError(f"{pid}: invalid abstract excerpt image path")
         if owner not in paper["authors"]:
             raise ValueError(f"{pid}: {owner} missing from author list")
 
@@ -188,8 +190,23 @@ def render_paper(paper, author_links, owner):
     else:
         venue = ""
     link_html = render_pdf_link(paper)
-    abstract = ('<details class="paper-abstract"><summary>Abstract</summary>'
-                f'<div class="abstract-body">{render_abstract(paper["abstract"])}</div></details>') if paper.get("abstract") else ""
+    abstract = ""
+    if paper.get("abstract"):
+        origin = paper.get("abstract_origin")
+        if paper.get("abstract_image"):
+            # The original PDF typography is authoritative, particularly for
+            # equations that a text extractor cannot reconstruct reliably.
+            summary = "Abstract"
+            body = (f'<img class="abstract-excerpt" src="assets/{e(paper["abstract_image"])}" '
+                    f'alt="{e(paper["abstract"])}" loading="lazy">')
+        else:
+            status = paper.get("abstract_pdf", {}).get("status")
+            summary = ("Abstract (archive metadata)" if origin == "metadata" else
+                       "Abstract (formula layout unverified)" if origin == "pdf_layout_review" or status == "math_review" else
+                       "Abstract")
+            body = render_abstract(paper["abstract"])
+        abstract = (f'<details class="paper-abstract"><summary>{e(summary)}</summary>'
+                    f'<div class="abstract-body">{body}</div></details>')
     note = f'<p class="paper-note">{e(paper["note"])}</p>' if paper.get("note") else ""
     return (
         f'<article class="paper" id="{e(paper["id"])}" data-kind="{e(paper["kind"])}" '
@@ -280,6 +297,10 @@ def build(output=PUBLIC):
     courses = read_json("teaching.json")
     service = read_json("service.json")
     validate(papers, profile["name"])
+    for paper in papers:
+        image = paper.get('abstract_image')
+        if image and not (ROOT / 'assets' / image).is_file():
+            raise ValueError(f"{paper['id']}: missing PDF abstract image {image}")
     contact = [anchor(profile["email"], "mailto:" + profile["email"])]
     contact.extend(anchor(link["label"], link["url"]) for link in profile["links"])
     paragraphs = "".join(render_bio_paragraph(p) for p in profile["bio"])

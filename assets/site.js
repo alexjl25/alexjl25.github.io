@@ -8,7 +8,8 @@
     const terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
     let shown = 0;
     for (const paper of papers) {
-      const text = normalize(paper.textContent + ' ' + paper.dataset.year);
+      const excerpt = paper.querySelector('.abstract-excerpt');
+      const text = normalize(paper.textContent + ' ' + (excerpt?.alt || '') + ' ' + paper.dataset.year);
       const kind = filter.value;
       const matches = terms.every(term => text.includes(term)) &&
         (kind === 'all' || kind === paper.dataset.kind ||

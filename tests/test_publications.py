@@ -56,7 +56,7 @@ class PublicationSyncTests(unittest.TestCase):
         self.assertEqual(html.count('class="paper-link '), 1)
         self.assertIn('https://arxiv.org/pdf/2606.12345', html)
         self.assertNotIn('https://eprint.iacr.org/2026/123.pdf', html)
-        self.assertIn('<summary>Abstract</summary>', html)
+        self.assertIn('<summary>Abstract (archive metadata)</summary>', html)
         self.assertIn('A &amp; B &lt; C', html)
         p['arxiv_categories'] = ['cs.CR']
         self.assertIn('https://eprint.iacr.org/2026/123.pdf', sitegen.render_paper(p, {}, 'Alex Lombardi'))
@@ -118,9 +118,10 @@ class PublicationSyncTests(unittest.TestCase):
         self.assertIsNone(preprints.abstract_from_pdf_text('Abstract\n' + prose.replace('classical', '\ufffd') + '\n1 Introduction'))
         from unittest.mock import patch
         with patch('preprints.time.sleep'):
-            result, messages = preprints.backfill_pdf_abstracts([self.paper], fetch=lambda url: url.encode(), extract=lambda data: prose)
+            arxiv_paper = {**self.paper, 'links': [{'label': 'arXiv', 'url': 'https://arxiv.org/abs/2606.12345'}]}
+            result, messages = preprints.backfill_pdf_abstracts([arxiv_paper], fetch=lambda url: url.encode(), extract=lambda data: prose)
         self.assertEqual(result[0]['abstract'], prose)
-        self.assertEqual(result[0]['abstract_source'], 'https://eprint.iacr.org/2026/123.pdf')
+        self.assertEqual(result[0]['abstract_source'], 'https://arxiv.org/pdf/2606.12345')
         self.assertEqual(result[0]['abstract_origin'], 'pdf')
         self.assertIn('PDF ABSTRACT', messages[0])
         upgraded, _ = preprints.merge_preprints(result, [self.record])
@@ -132,7 +133,7 @@ class PublicationSyncTests(unittest.TestCase):
         import hashlib
         old = 'This paper presents a preliminary statement of a theoretical result that we intend to improve in the final paper.'
         actual = 'This paper presents the final statement of a theoretical result and gives a complete proof of the theorem.'
-        current = {**self.paper, 'abstract': old}
+        current = {**self.paper, 'abstract': old, 'links': [{'label':'arXiv', 'url':'https://arxiv.org/abs/2606.12345'}]}
         hashes = {current['id']: hashlib.sha256(old.encode('utf-8')).hexdigest()}
         calls = []
         def fetch(url):
@@ -143,7 +144,7 @@ class PublicationSyncTests(unittest.TestCase):
                     extract=lambda _: actual, today=date)
         self.assertEqual(result[0]['abstract'], actual)
         self.assertEqual(result[0]['abstract_origin'], 'pdf')
-        self.assertEqual(result[0]['abstract_source'], 'https://eprint.iacr.org/2026/123.pdf')
+        self.assertEqual(result[0]['abstract_source'], 'https://arxiv.org/pdf/2606.12345')
         self.assertEqual(result[0]['abstract_pdf']['status'], 'extracted')
         self.assertEqual(len(calls), 1)
         self.assertTrue(messages)
@@ -199,6 +200,132 @@ class PublicationSyncTests(unittest.TestCase):
         self.assertEqual(result[0]['abstract_origin'], 'metadata')
         self.assertEqual(result[0]['abstract_pdf']['status'], 'unreliable')
         self.assertIn('REVIEW PDF', messages[0])
+
+    def test_pdf_alternate_without_any_eprint_requests(self):
+        import urllib.error
+        current, _ = preprints.merge_preprints([self.paper], [self.record])
+        paper = current[0]
+        paper['arxiv_categories'] = ['cs.CR']
+        actual = 'This PDF contains the actual published abstract, with a different wording from the landing page.'
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            if 'eprint' in url:
+                self.fail('Should never make an ePrint PDF request')
+            return b'PDF'
+        result, _ = pdf_abstracts.sync_pdf_abstracts(current, [], {}, fetch, extract=lambda _: actual)
+        p = result[0]
+        self.assertEqual(p['abstract'], actual)
+        self.assertEqual(p['abstract_source'], 'https://arxiv.org/pdf/2606.12345')
+        self.assertEqual(p['abstract_pdf']['preferred_url'], 'https://eprint.iacr.org/2026/123.pdf')
+        self.assertEqual(calls, ['https://arxiv.org/pdf/2606.12345'])
+        self.assertIn('href="https://eprint.iacr.org/2026/123.pdf"', sitegen.render_paper(p, {}, 'Alex Lombardi'))
+
+    def test_pdf_excerpt_preserves_math(self):
+        current, _ = preprints.merge_preprints([self.paper], [self.record])
+        current[0]['abstract'] = r'The old abstract asserts $x^2$ in a result.'
+        rendered = {}
+        out, _ = pdf_abstracts.sync_pdf_abstracts(current, [], {}, lambda _: b'PDF',
+                    extract=lambda _: 'The revised abstract asserts y2 in a result.',
+                    render_excerpt=lambda _: ('Actual printed abstract.', b'PNG'), assets=rendered)
+        p = out[0]
+        self.assertEqual(p['abstract_origin'], 'pdf_excerpt')
+        self.assertEqual(p['abstract_pdf']['status'], 'excerpt')
+        self.assertEqual(rendered[p['abstract_image']], b'PNG')
+        self.assertIn('class="abstract-excerpt"', sitegen.render_paper(p, {}, 'Alex Lombardi'))
+        self.assertIn('<summary>Abstract</summary>', sitegen.render_paper(p, {}, 'Alex Lombardi'))
+        # If no safe crop or exact formula match exists, keep metadata.
+        out, _ = pdf_abstracts.sync_pdf_abstracts(current, [], {}, lambda _: b'PDF',
+                    extract=lambda _: 'The revised abstract asserts y2 in a result.')
+        self.assertEqual(out[0]['abstract_origin'], 'metadata')
+        self.assertEqual(out[0]['abstract_pdf']['status'], 'math_review')
+
+    def test_local_pdf_filename(self):
+        self.assertEqual(pdf_abstracts.local_pdf_filename('https://eprint.iacr.org/2026/006.pdf'), 'eprint-2026-006.pdf')
+        self.assertEqual(pdf_abstracts.local_pdf_filename('https://arxiv.org/pdf/2612.47498'), 'arxiv-2612.47498.pdf')
+
+    def test_eprint_atom_only_one_request_and_no_pdf(self):
+        feed = b'''<feed xmlns="http://www.w3.org/2005/Atom">
+        <entry><id>https://eprint.iacr.org/2026/123</id><title>A quantum result</title>
+        <author><name>Ben Example</name></author><author><name>Alex Lombardi</name></author>
+        <published>2026-12-30T00:00:00Z</published><updated>2026-12-31T00:00:00Z</updated>
+        <summary>We prove a theorem with $x^2$.</summary></entry>
+        <entry><id>https://eprint.iacr.org/2026/124</id><title>Other</title>
+        <author><name>Other Author</name></author></entry></feed>'''
+        calls = []
+        def fetch(url):
+            calls.append(url)
+            return feed
+        results = preprints.discover_eprint([self.paper], fetch)
+        self.assertEqual(calls, ['https://eprint.iacr.org/rss/atom.xml'])
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0]['abstract'], 'We prove a theorem with $x^2$.')
+        self.assertEqual(results[0]['submitted'], '2026-12-30')
+        # The scheduled PDF pass never touches any ePrint-only paper.
+        result, _ = pdf_abstracts.sync_pdf_abstracts([self.paper], [], {},
+            lambda url: self.fail('ePrint PDF request'))
+        self.assertEqual(result, [self.paper])
+
+    def test_single_mirror_requires_current_exact_hash_and_author(self):
+        import hashlib, json
+        pdf = b'%PDF-example'
+        mirror_url = 'https://opencryptology.org/2026/123.pdf'
+        meta_url = 'https://opencryptology.org/api/papers/2026/123'
+        meta = {'id':'2026/123', 'original_url':self.paper['links'][0]['url'],
+                'title':self.paper['title'], 'authors': self.paper['authors'],
+                'dates': {'updated':'2026-12-31'}, 'pdf': {'url':mirror_url,
+                'current':True, 'maybe_stale':False, 'newer_on_eprint':False,
+                'sha256':hashlib.sha256(pdf).hexdigest(), 'size':len(pdf)}}
+        calls = []
+        def fetch(url, maximum):
+            calls.append(url)
+            return json.dumps(meta).encode() if url == meta_url else pdf
+        result, provenance = preprints.fetch_mirror_paper(self.paper, fetch)
+        self.assertEqual(result, pdf)
+        self.assertEqual(calls, [meta_url, mirror_url])
+        self.assertEqual(provenance['sha256'], meta['pdf']['sha256'])
+        meta['pdf']['maybe_stale'] = True
+        calls.clear()
+        with self.assertRaises(ValueError):
+            preprints.fetch_mirror_paper(self.paper, fetch)
+        self.assertEqual(calls, [meta_url])
+        meta['pdf']['maybe_stale'] = False
+        meta['authors'] = ['Other Person']
+        calls.clear()
+        with self.assertRaises(ValueError):
+            preprints.fetch_mirror_paper(self.paper, fetch)
+        self.assertEqual(calls, [meta_url])
+
+    def test_archived_mirror_requires_matching_printed_date_and_byline(self):
+        from unittest.mock import patch
+        import hashlib
+        import json
+        data = b'%PDF-sample'
+        self.paper['links'][0]['revision'] = '2026-01-08'
+        meta = {'id': '2026/123', 'original_url': self.paper['links'][0]['url'],
+                'title': self.paper['title'], 'authors': self.paper['authors'],
+                'dates': {'updated': '2026-01-08T20:48:18Z'},
+                'pdf': {'url': 'https://opencryptology.org/2026/123.pdf',
+                        'sha256': hashlib.sha256(data).hexdigest(), 'size': len(data),
+                        'source_date': '2026-05-12T11:28:48Z', 'current': None,
+                        'maybe_stale': False, 'newer_on_eprint': None}}
+        def read(url, limit):
+            self.assertTrue(url.startswith('https://opencryptology.org/'))
+            return json.dumps(meta).encode() if '/api/' in url else data
+        page = 'A quantum result\nBen Example   Alex Lombardi\nJanuary 8, 2026\nAbstract\n'
+        with patch('preprints.pdf_text', return_value=page):
+            content, verified = preprints.fetch_mirror_paper(self.paper, read)
+        self.assertEqual(content, data)
+        self.assertIsNone(verified['current'])
+        self.assertTrue(verified['printed_date_checked'])
+        for bad_header in (page.replace('January 8', 'January 6'), page.replace('Ben Example', 'Other')):
+            with patch('preprints.pdf_text', return_value=bad_header), self.assertRaises(ValueError):
+                preprints.fetch_mirror_paper(self.paper, read)
+        for override in [{'current':False}, {'maybe_stale':True}, {'withdrawn':True},
+                         {'newer_on_eprint':True}, {'source_date':'2026-01-06T00:00:00Z'},
+                         {'sha256':'a'*64}]:
+            with self.subTest(override=override), patch.dict(meta['pdf'],override), self.assertRaises(ValueError):
+                preprints.fetch_mirror_paper(self.paper, read)
 
     def test_mismatch(self):
         r = {**self.record, 'authors': ['Alex Lombardi', 'Different Author']}
