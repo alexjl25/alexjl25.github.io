@@ -12,7 +12,9 @@
     "links": [
       {
         "label": "arXiv",
-        "url": "https://arxiv.org/abs/2610.02101"
+        "url": "https://arxiv.org/abs/2610.02101",
+        "revision": "2026-10-03T05:14:20Z",
+        "submitted": "2026-10-01"
       }
     ],
     "abstract": "We prove near-optimal lower bounds for preprocessing attacks on quantum cryptography in the random oracle model. Specifically, we show that a $T$-query adversary with $S$ qubits of non-uniform advice can recover a random key $k$ from the $n$-qubit binary phase state $|ψ_k\\rangle \\propto \\sum_{x} R(k,x) |x\\rangle$ with probability at most $O(\\frac{T^2 + \\sqrt{ST}}{N})$ for $N=2^n$. In contrast, the best known bound for post-quantum one-way functions is $O(\\frac{T^2 + ST}{N})$, with a trivial attack at $S = N$. This demonstrates a new advantage of quantum cryptography over classical cryptography: $n$ qubits of communication suffice for security against preprocessing attacks with space up to $N^2$ rather than $N$. Our methodology is simple: express the optimal preprocessing attack as the operator norm of a random matrix, and bound this value in expectation over the random oracle via the trace-moment method. These trace moments have a natural interpretation using compressed oracles [Zhandry, Crypto 2019], which we then analyze. This can be viewed as a simplification and generalization of the approach of Liu [Eurocrypt 2023] for proving the security of post-quantum cryptography against preprocessing attacks. We also prove the following results: (1) We tighten Liu's analysis of post-quantum PRGs in QROM, achieving a distinguishing advantage bound of $O(\\frac{T^2}N + \\sqrt{\\frac{ST}N})$. (2) For unitary synthesis, we extend the one-query lower bound of Lombardi-Ma-Wright [STOC 2024] to hold against adversaries that can make one arbitrary function query along with polynomially many (adaptive) queries to the random oracle, either before or after the function query. This also interprets the original LMW24 result in terms of compressed oracles. (3) Finally, we prove a tight $O(\\frac{\\sqrt{S}}N)$ bound for the pseudorandomness of random binary phase states against space $S$ distinguishers.",
@@ -20,7 +22,15 @@
       "cs.CC",
       "cs.CR",
       "quant-ph"
-    ]
+    ],
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://arxiv.org/pdf/2610.02101",
+      "checked": "2027-01-01",
+      "revision": "2026-10-03T05:14:20Z",
+      "sha256": "19f22c0edee3e7dc5d7c2bac3e86fed2d819c240e1967c43068d406b9a0c9113",
+      "status": "unreliable"
+    }
   },
   {
     "id": "quantum-advantage-has-few-complexity-implications",
@@ -36,15 +46,27 @@
     "links": [
       {
         "label": "arXiv",
-        "url": "https://arxiv.org/abs/2611.05303"
+        "url": "https://arxiv.org/abs/2611.05303",
+        "revision": "2026-11-03T18:14:46Z",
+        "submitted": "2026-11-03"
       }
     ],
-    "abstract": "We consider the complexity implications of proofs of quantumness and (quantum verifier) oblivious state preparation. We show that both of these objects can coexist with the easiness of nondeterministic computation. That is, we give evidence that proofs of quantumness can exist when $\\mathsf{P} = \\mathsf{NP}$ and that (quantum verifier) oblivious state preparation can exist when $\\mathsf{BQP} = \\mathsf{QCMA}$. In particular, we give a classical oracle relative to which (1) $\\mathsf{P}^\\mathcal{O} = \\mathsf{NP}^\\mathcal{O}$ (2) $\\mathsf{BQP}^\\mathcal{O} = \\mathsf{PSPACE}^\\mathcal{O}$ (3) Proofs of quantumness exist. In particular, there exists a language in $\\mathsf{IP}^\\mathcal{O} \\subseteq \\mathsf{BQP}^\\mathcal{O}$ which is hard on average against $\\mathsf{P}^\\mathcal{O}/poly$. We give a unitary oracle such that (1) $\\mathsf{BQP}^\\mathcal{O} = \\mathsf{QCMA}^\\mathcal{O}$ (2) Quantum verifier oblivious state preparation exists. These oracle separations directly imply a number of related consequences. For example, our first result implies that proofs of quantumness cannot be used to construct classical or quantum cryptography with a relativizing proof. Our second result implies that quantum computation/classical communication oblivious transfer cannot be used to construct post-quantum one-way functions with a relativizing proof.",
+    "abstract": "We consider the complexity implications of proofs of quantumness and (quantum verifier) oblivious state preparation. We show that both of these objects can coexist with the easiness of nondeterministic computation. That is, we give evidence that proofs of quantumness can exist when $\\mathsf{P} = \\mathsf{NP}$ and that (quantum verifier) oblivious state preparation can exist when $\\mathsf{BQP} = \\mathsf{QCMA}$. In particular, we give a classical oracle relative to which 1. PO = NPO 2. BQPO = PSPACEO 3. Proofs of quantumness exist. In particular, there exists a language in IPO ⊆ BQPO which is hard on average against PO /poly. We give a unitary oracle such that 1. BQPO = QCMAO 2. Quantum verifier oblivious state preparation exists. These oracle separations directly imply a number of related consequences. For example, our first result implies that proofs of quantumness cannot be used to construct classical or quantum cryptography with a relativizing proof. Our second result implies that quantum computation/classical communication oblivious transfer cannot be used to construct post-quantum one-way functions with a relativizing proof.",
     "arxiv_categories": [
       "cs.CC",
       "cs.CR",
       "quant-ph"
-    ]
+    ],
+    "abstract_origin": "pdf",
+    "abstract_source": "https://arxiv.org/pdf/2611.05303",
+    "abstract_format_source": "https://arxiv.org/abs/2611.05303",
+    "abstract_pdf": {
+      "url": "https://arxiv.org/pdf/2611.05303",
+      "checked": "2027-01-01",
+      "revision": "2026-11-03T18:14:46Z",
+      "sha256": "2142a168714a80e1bb41603db84ccbc8a1b195f0e9929de233f4cb61dc9f2006",
+      "status": "math_review"
+    }
   },
   {
     "id": "near-optimal-one-way-functions-direct-product-hardness",
@@ -60,18 +82,29 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2026/3715"
+        "url": "https://eprint.iacr.org/2026/3715",
+        "revision": "2026-12-31",
+        "submitted": "2026-12-31"
       },
       {
         "url": "https://arxiv.org/abs/2612.47498",
-        "label": "arXiv"
+        "label": "arXiv",
+        "revision": "2026-12-30T00:04:27Z",
+        "submitted": "2026-12-30"
       }
     ],
     "abstract": "We show that the mild co-nondeterministic hardness assumption $\\mathsf{NP}\\not\\subset \\text{i.o.}\\mathsf{coAM}$ (or $\\mathsf{NP}\\not\\subset \\text{i.o.}\\mathsf{coNP}/\\mathsf{poly}$) suffices to overcome several barriers in cryptographic constructions. Specifically, by combining this assumption with sub-exponentially secure indistinguishability obfuscation and sub-exponentially secure one-way functions, we build: (1) One-way functions with near-optimal security: for functions on $n$-bit inputs, polynomial-time adversaries successfully invert with probability at most $2^{n^\\epsilon}\\cdot 2^{-n}$. (2) One-way product functions (Holmgren-Lombardi, FOCS 2018) with near-optimal (close to $2^{-kn}$) $k$-fold security. To our knowledge, these are the first cryptographic constructions showing the near-optimality of brute force algorithms under quantitatively standard (sub-exponential) assumptions. More generally, for any $k$-ary relation $R$ defined on hash function outputs $(y_1, \\dots, y_k)$, we prove that an obfuscated puncturable PRF is $R$-output intractable under the first two assumptions plus the assumption that $\\mathsf{NP}[\\frac{1}{k}\\log(1/\\mu)]\\not\\subset \\text{i.o.}\\mathsf{coAM}$, where $\\mu = \\mu(R) = \\mathrm{negl}(n)$ denotes the sparsity of $R$ and $\\mathsf{NP}[\\ell]$ denotes $\\mathsf{NP}$ with witness length restricted to $\\ell = \\ell(n)$. As noted by Zhandry (CRYPTO 2016), the related assumption $\\mathsf{NP}[\\omega(\\log n)]\\not\\subset \\text{i.o.}\\mathsf{BPP}$ is necessary for the desired conclusion. Finally, using the \"permutable PRPs\" of Shmueli and Zhandry (CRYPTO 2025), we give constructions that are (families of) permutations on $\\{0,1\\}^n$, and additionally assuming \"pseudorandom obfuscation\" (Branco et al, CRYPTO 2025), we give public-coin instantiations of the result.",
     "arxiv_categories": [
       "cs.CC",
       "cs.CR"
-    ]
+    ],
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2026/3715.pdf",
+      "checked": "2027-01-01",
+      "revision": "2026-12-31",
+      "status": "unavailable"
+    }
   },
   {
     "id": "lazy-sampling",
@@ -91,11 +124,15 @@
     "links": [
       {
         "label": "arXiv",
-        "url": "https://arxiv.org/abs/2606.30281"
+        "url": "https://arxiv.org/abs/2606.30281",
+        "revision": "2026-09-30T02:46:48Z",
+        "submitted": "2026-06-29"
       },
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2026/1510"
+        "url": "https://eprint.iacr.org/2026/1510",
+        "revision": "2026-07-25",
+        "submitted": "2026-07-23"
       }
     ],
     "arxiv_categories": [
@@ -103,7 +140,15 @@
       "cs.CR",
       "quant-ph"
     ],
-    "abstract": "A central challenge in quantum algorithm analysis and cryptography is reasoning about algorithms with oracle access to a random group element (e.g. a random function, a random permutation, a random unitary). Can we efficiently simulate such algorithms? Can we determine what they know after $t$ queries? Classically, an important tool for this is lazy sampling, where the oracle does not commit to the full group element at the beginning, but rather samples partial information about it on the fly. We study a quantum analog of lazy sampling: compressed oracles (or recording oracles), which are quantum data structures that allow such on-the-fly simulation for quantum queries. Compressed oracles were originally introduced by Zhandry (CRYPTO '19) for random functions, were generalized to random unitaries by Ma-Huang (STOC '25) and to permutations by Carolan (STOC '26), and have been employed to great effect in security proofs and query complexity lower bounds due to their interpretability. In this work, we define and analyze a general-purpose and interpretable path-recording oracle, derived from first principles, that perfectly simulates random elements of any closed subgroup of $U(N)$. Our path-recording oracle stores superpositions of $t$ input-output pairs $|(x_1, y_1), \\dots, (x_t, y_t)\\rangle$, which encode a Feynman path explored by the algorithm and thus transparently records the information that the algorithm may have learned from its queries. Our compressed oracle builds on a recent work of Grinko and Yoshida (QIP '26), who proposed a different kind of general-purpose compressed oracle without clear interpretability. Crucially for applications, we derive an operationally useful mathematical description of our update procedure in terms of the commutant of the group's tensor power representation. One powerful feature of our path-recording oracle is that it enables direct comparisons between compressed oracles for different groups, which gives a new technique for proving pseudorandomness results. For our main application, we formally relate the $S_N$ and $U(N)$ compressed oracles, yielding what is arguably the simplest construction to date of pseudorandom unitaries: the product $PC$ of a pseudorandom permutation and a random Clifford. This improves on the prior $PFC$ construction of (Metger-Poremba-Sinha-Yuen, FOCS '24; Ma-Huang, STOC '25)."
+    "abstract": "A central challenge in quantum algorithm analysis and cryptography is reasoning about algorithms with oracle access to a random group element (e.g. a random function, a random permutation, a random unitary). Can we efficiently simulate such algorithms? Can we determine what they know after $t$ queries? Classically, an important tool for this is lazy sampling, where the oracle does not commit to the full group element at the beginning, but rather samples partial information about it on the fly. We study a quantum analog of lazy sampling: compressed oracles (or recording oracles), which are quantum data structures that allow such on-the-fly simulation for quantum queries. Compressed oracles were originally introduced by Zhandry (CRYPTO '19) for random functions, were generalized to random unitaries by Ma-Huang (STOC '25) and to permutations by Carolan (STOC '26), and have been employed to great effect in security proofs and query complexity lower bounds due to their interpretability. In this work, we define and analyze a general-purpose and interpretable path-recording oracle, derived from first principles, that perfectly simulates random elements of any closed subgroup of $U(N)$. Our path-recording oracle stores superpositions of $t$ input-output pairs $|(x_1, y_1), \\dots, (x_t, y_t)\\rangle$, which encode a Feynman path explored by the algorithm and thus transparently records the information that the algorithm may have learned from its queries. Our compressed oracle builds on a recent work of Grinko and Yoshida (QIP '26), who proposed a different kind of general-purpose compressed oracle without clear interpretability. Crucially for applications, we derive an operationally useful mathematical description of our update procedure in terms of the commutant of the group's tensor power representation. One powerful feature of our path-recording oracle is that it enables direct comparisons between compressed oracles for different groups, which gives a new technique for proving pseudorandomness results. For our main application, we formally relate the $S_N$ and $U(N)$ compressed oracles, yielding what is arguably the simplest construction to date of pseudorandom unitaries: the product $PC$ of a pseudorandom permutation and a random Clifford. This improves on the prior $PFC$ construction of (Metger-Poremba-Sinha-Yuen, FOCS '24; Ma-Huang, STOC '25).",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://arxiv.org/pdf/2606.30281",
+      "checked": "2027-01-01",
+      "revision": "2026-09-30T02:46:48Z",
+      "sha256": "fa145eb0e9071ce1190ef9ef7bc8aa63abdd46e39040448702d429524381505f",
+      "status": "unreliable"
+    }
   },
   {
     "id": "explicit-separations",
@@ -121,15 +166,27 @@
     "links": [
       {
         "label": "arXiv",
-        "url": "https://arxiv.org/abs/2607.26478"
+        "url": "https://arxiv.org/abs/2607.26478",
+        "revision": "2026-07-29T05:11:20Z",
+        "submitted": "2026-07-29"
       }
     ],
-    "abstract": "The unitary synthesis problem (Aaronson-Kuperberg, CCC 2007) asks whether every $n$-qubit unitary $U$ is computable by efficient quantum circuits relative to some classical oracle $f = f_U$ depending on $U$. Recently, Lombardi-Ma-Wright (STOC 2024) proved that Haar-random unitaries cannot be efficiently synthesized by algorithms that make 1 query (or poly$(n)$ parallel queries) to an arbitrary classical oracle. In this work, we prove several results about the hardness (and easiness!) of variants of unitary synthesis. Our results include: (1) 1-query vs. 2-query unitary synthesis: we prove 1-query lower bounds for synthesizing random permutation unitaries $P\\lvert x\\rangle = \\lvert π(x)\\rangle$, as well as random alternating-basis phase unitaries $F_2 \\cdot H^{\\otimes n} \\cdot F_1$. This gives 1-query lower bounds for \"explicit\" families of unitaries that have efficient (even 2-query) synthesis algorithms. (2) Upper bound for complex phase unitaries: we also consider complex phase unitaries $\\lvert x\\rangle\\mapsto α_x \\lvert x\\rangle$, which have a clean 2-query synthesis algorithm with no obvious 1-query algorithm. In this case, we prove an upper bound: there are 1-query algorithms (relative to binary phase oracles) that constant-approximate these unitaries in diamond distance. In order to prove our lower bounds, we introduce and analyze two new cryptographic games: the oracle state search game and the oracle Choi state game. Compared to prior work, our framework is mathematically simple, more flexible in what it can prove, and more accurately captures the hardness of synthesizing unitaries that are not \"fully random\". Finally, we also use the search game to prove a new hardness-of-approximation result for quantum programs (synthesizing unitaries relative to quantum advice) for phase unitaries, giving a sharper separation between 1-query unitary synthesis and quantum programs.",
+    "abstract": "The unitary synthesis problem (Aaronson-Kuperberg, CCC 2007) asks whether every $n$qubit unitary $U$ is computable by poly(𝑛)-size quantum circuits relative to some classical oracle 𝑓 = 𝑓𝑈 depending on $U$ . Recently, it was proved (Lombardi-Ma-Wright, STOC 2024) that Haar-random unitaries cannot be efficiently synthesized by algorithms that make one query (or poly$(n)$ parallel queries) to an arbitrary classical oracle. In this work, we prove several results about the hardness (and easiness!) of different variants of unitary synthesis. Our results include the following: • One-query vs. two-query unitary synthesis: we prove one-query lower bounds for synthesizing random permutation unitaries $P\\lvert x\\rangle = \\lvert π(x)\\rangle$, as well as random alternating-basis phase unitaries 𝐹2 · 𝐻 ⊗𝑛 · 𝐹1 . This gives one-query lower bounds for “explicit” families of unitaries that have efficient (even two-query) unitary synthesis algorithms. • Upper bound for complex phase unitaries: we also consider complex phase unitaries |𝑥⟩ ↦→ 𝛼𝑥 |𝑥⟩, which (similarly to permutations) have a clean two-query synthesis algorithm with no obvious one-query algorithm. However, in this case, we prove an upper bound: there are one-query algorithms (relative to binary phase oracles) that constant-approximate these unitaries in diamond distance. In order to prove our one-query lower bounds, we depart from prior work by introducing and analyzing two new cryptographic games – the oracle state search game and the oracle Choi state game – that serve as sources of hardness for unitary synthesis. As compared to the pseudorandomness-based approach of prior work, our framework is mathematically simple, more flexible in what it can prove, and more accurately captures the hardness of synthesizing unitaries that are not “fully random.” As a bonus, we obtain a simplification of the state-of-the-art lower bound for general-purpose unitary synthesis. Finally, we also use the oracle state search game to prove a new hardness-of-approximation result for quantum programs (synthesizing unitaries relative to quantum advice) for phase unitaries, giving a sharper separation between one-query unitary synthesis and quantum programs.",
     "arxiv_categories": [
       "cs.CC",
       "cs.CR",
       "quant-ph"
-    ]
+    ],
+    "abstract_origin": "pdf",
+    "abstract_source": "https://arxiv.org/pdf/2607.26478",
+    "abstract_format_source": "https://arxiv.org/abs/2607.26478",
+    "abstract_pdf": {
+      "url": "https://arxiv.org/pdf/2607.26478",
+      "checked": "2027-01-01",
+      "revision": "2026-07-29T05:11:20Z",
+      "sha256": "a0b493d9b623baf860665ec05468ebf57e295ddccdf4525fa64667055ee41f49",
+      "status": "math_review"
+    }
   },
   {
     "id": "snargs-ns-pcps",
@@ -150,10 +207,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2026/006"
+        "url": "https://eprint.iacr.org/2026/006",
+        "revision": "2026-01-08",
+        "submitted": "2026-01-03"
       }
     ],
-    "abstract": "We revisit the question of whether it is possible to build succinct non-interactive arguments ($\\mathsf{SNARG}$s) for all of $\\mathsf{NP}$ under standard assumptions using non-signaling probabilistically checkable proofs [Kalai-Raz-Rothblum, STOC' 14]. In particular, we observe that using exponential-length PCPs appears to circumvent all of the existing barriers. For our main result, we give a candidate non-adaptive $\\mathsf{SNARG}$ for $\\mathsf{NP}$ and prove its soundness under: - the learning with errors assumption (or other standard assumptions such as bilinear maps), and - a mathematical conjecture about multivariate polynomials over the reals. In more detail, our conjecture is an upper bound on the minimum total coefficient size of Nullstellensatz proofs (Potechin-Zhang, ICALP 2024) of membership in a concrete polynomial ideal. We emphasize that this is not a cryptographic assumption or any form of computational hardness assumption. Of particular interest is the fact that our security analysis makes non-black-box use of the $\\mathsf{SNARG}$ adversary, circumventing the black-box barrier of Gentry and Wichs (STOC '11). This gives a blueprint for constructing $\\mathsf{SNARG}$s for $\\mathsf{NP}$ that is not subject to the Gentry-Wichs barrier."
+    "abstract": "We revisit the question of whether it is possible to build succinct non-interactive arguments ($\\mathsf{SNARG}$s) for all of $\\mathsf{NP}$ under standard assumptions using non-signaling probabilistically checkable proofs [Kalai-Raz-Rothblum, STOC' 14]. In particular, we observe that using exponential-length PCPs appears to circumvent all of the existing barriers. For our main result, we give a candidate non-adaptive $\\mathsf{SNARG}$ for $\\mathsf{NP}$ and prove its soundness under: - the learning with errors assumption (or other standard assumptions such as bilinear maps), and - a mathematical conjecture about multivariate polynomials over the reals. In more detail, our conjecture is an upper bound on the minimum total coefficient size of Nullstellensatz proofs (Potechin-Zhang, ICALP 2024) of membership in a concrete polynomial ideal. We emphasize that this is not a cryptographic assumption or any form of computational hardness assumption. Of particular interest is the fact that our security analysis makes non-black-box use of the $\\mathsf{SNARG}$ adversary, circumventing the black-box barrier of Gentry and Wichs (STOC '11). This gives a blueprint for constructing $\\mathsf{SNARG}$s for $\\mathsf{NP}$ that is not subject to the Gentry-Wichs barrier.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2026/006.pdf",
+      "checked": "2027-01-01",
+      "revision": "2026-01-08",
+      "status": "unavailable"
+    }
   },
   {
     "id": "strong-random-unitaries",
@@ -173,7 +239,9 @@
     "links": [
       {
         "label": "arXiv",
-        "url": "https://arxiv.org/abs/2509.26310"
+        "url": "https://arxiv.org/abs/2509.26310",
+        "revision": "2025-09-30T14:23:46Z",
+        "submitted": "2025-09-30"
       }
     ],
     "abstract": "Understanding how fast physical systems can resemble Haar-random unitaries is a fundamental question in physics. Many experiments of interest in quantum gravity and many-body physics, including the butterfly effect in quantum information scrambling and the Hayden-Preskill thought experiment, involve queries to a random unitary $U$ alongside its inverse $U^\\dagger$, conjugate $U^*$, and transpose $U^T$. However, conventional notions of approximate unitary designs and pseudorandom unitaries (PRUs) fail to capture these experiments. In this work, we introduce and construct strong unitary designs and strong PRUs that remain robust under all such queries. Our constructions achieve the optimal circuit depth of $O(\\log n)$ for systems of $n$ qubits. We further show that strong unitary designs can form in circuit depth $O(\\log^2 n)$ in circuits composed of independent two-qubit Haar-random gates, and that strong PRUs can form in circuit depth $\\text{poly}(\\log n)$ in circuits with no ancilla qubits. Our results provide an operational proof of the fast scrambling conjecture from black hole physics: every observable feature of the fastest scrambling quantum systems reproduces Haar-random behavior at logarithmic times.",
@@ -183,7 +251,17 @@
       "cs.CR",
       "hep-th",
       "quant-ph"
-    ]
+    ],
+    "abstract_origin": "pdf_layout_review",
+    "abstract_source": "https://arxiv.org/pdf/2509.26310",
+    "abstract_format_source": "https://arxiv.org/abs/2509.26310",
+    "abstract_pdf": {
+      "url": "https://arxiv.org/pdf/2509.26310",
+      "checked": "2027-01-01",
+      "revision": "2025-09-30T14:23:46Z",
+      "sha256": "766311ab85d4993f4a95751388d2118508f93632526d2de303221d9e5ece514a",
+      "status": "math_review"
+    }
   },
   {
     "id": "cryptography-worst-case",
@@ -200,10 +278,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2025/1087"
+        "url": "https://eprint.iacr.org/2025/1087",
+        "revision": "2025-06-11",
+        "submitted": "2025-06-09"
       }
     ],
-    "abstract": "We study several problems in the intersection of cryptography and complexity theory based on the following high-level thesis. 1) Obfuscation can serve as a general-purpose worst-case to average-case reduction, reducing the existence of various forms of cryptography to corresponding worst-case assumptions. 2) We can therefore hope to overcome barriers in cryptography and average-case complexity by (i) making worst-case hardness assumptions beyond $\\mathsf{P}\\neq \\mathsf{NP}$, and (ii) leveraging worst-case hardness reductions, either proved by traditional complexity-theoretic methods or facilitated further by cryptography. Concretely, our results include: - Optimal hardness. Assuming sub-exponential indistinguishability obfuscation, we give fine-grained worst-case to average case reductions for circuit-SAT. In particular, if finding an $\\mathsf{NP}$-witness requires nearly brute-force time in the worst case, then the same is true for some efficiently sampleable distribution. In fact, we show that under these assumptions, there exist families of one-way functions with optimal time-probability security tradeoffs. Under an additional, stronger assumption -- the optimal non-deterministic hardness of refuting circuit-SAT -- we construct additional cryptographic primitives such as PRGs and public-key encryption that have such optimal time-advantage security tradeoffs. - Direct Product Hardness. Again assuming $i\\mathcal O$ and optimal non-deterministic hardness of SAT refutation, we show that the ``(search) $k$-fold SAT problem'' -- the computational task of finding satisfying assignments to $k$ circuit-SAT instances simultaneously -- has (optimal) hardness roughly $(T/2^n)^k$ for time $T$ algorithms. In fact, we build ``optimally secure one-way product functions'' (Holmgren-Lombardi, FOCS '18), demonstrating that optimal direct product theorems hold for some choice of one-way function family. - Single-Input Correlation Intractability. Assuming either $i\\mathcal O$ or $\\mathsf{LWE}$, we show a worst-case to average-case reduction for strong forms of single-input correlation intractability. That is, powerful forms of correlation-intractable hash functions exist provided that a collection of \\emph{worst-case} ``correlation-finding'' problems are hard. - Non-interactive Proof of Quantumness. Assuming sub-exponential $i\\mathcal O$ and OWFs, we give a non-interactive proof of quantumness based on the worst-case hardness of the white-box Simon problem. In particular, this proof of quantumness result does not explicitly assume quantum advantage for an average-case task. To help prove our first two results, we show along the way how to improve the Goldwasser-Sipser ``set lower bound'' protocol to have communication complexity quadratically smaller in the multiplicative approximation error $\\epsilon$."
+    "abstract": "We study several problems in the intersection of cryptography and complexity theory based on the following high-level thesis. 1) Obfuscation can serve as a general-purpose worst-case to average-case reduction, reducing the existence of various forms of cryptography to corresponding worst-case assumptions. 2) We can therefore hope to overcome barriers in cryptography and average-case complexity by (i) making worst-case hardness assumptions beyond $\\mathsf{P}\\neq \\mathsf{NP}$, and (ii) leveraging worst-case hardness reductions, either proved by traditional complexity-theoretic methods or facilitated further by cryptography. Concretely, our results include: - Optimal hardness. Assuming sub-exponential indistinguishability obfuscation, we give fine-grained worst-case to average case reductions for circuit-SAT. In particular, if finding an $\\mathsf{NP}$-witness requires nearly brute-force time in the worst case, then the same is true for some efficiently sampleable distribution. In fact, we show that under these assumptions, there exist families of one-way functions with optimal time-probability security tradeoffs. Under an additional, stronger assumption -- the optimal non-deterministic hardness of refuting circuit-SAT -- we construct additional cryptographic primitives such as PRGs and public-key encryption that have such optimal time-advantage security tradeoffs. - Direct Product Hardness. Again assuming $i\\mathcal O$ and optimal non-deterministic hardness of SAT refutation, we show that the ``(search) $k$-fold SAT problem'' -- the computational task of finding satisfying assignments to $k$ circuit-SAT instances simultaneously -- has (optimal) hardness roughly $(T/2^n)^k$ for time $T$ algorithms. In fact, we build ``optimally secure one-way product functions'' (Holmgren-Lombardi, FOCS '18), demonstrating that optimal direct product theorems hold for some choice of one-way function family. - Single-Input Correlation Intractability. Assuming either $i\\mathcal O$ or $\\mathsf{LWE}$, we show a worst-case to average-case reduction for strong forms of single-input correlation intractability. That is, powerful forms of correlation-intractable hash functions exist provided that a collection of \\emph{worst-case} ``correlation-finding'' problems are hard. - Non-interactive Proof of Quantumness. Assuming sub-exponential $i\\mathcal O$ and OWFs, we give a non-interactive proof of quantumness based on the worst-case hardness of the white-box Simon problem. In particular, this proof of quantumness result does not explicitly assume quantum advantage for an average-case task. To help prove our first two results, we show along the way how to improve the Goldwasser-Sipser ``set lower bound'' protocol to have communication complexity quadratically smaller in the multiplicative approximation error $\\epsilon$.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2025/1087.pdf",
+      "checked": "2027-01-01",
+      "revision": "2025-06-11",
+      "status": "unavailable"
+    }
   },
   {
     "id": "universal-snargs",
@@ -222,10 +309,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2024/2015"
+        "url": "https://eprint.iacr.org/2024/2015",
+        "revision": "2024-12-13",
+        "submitted": "2024-12-13"
       }
     ],
-    "abstract": "We give new constructions of succinct non-interactive arguments ($\\mathsf{SNARG}$s) for $\\mathsf{NP}$ in the settings of both non-adaptive and adaptive soundness. Our construction of non-adaptive $\\mathsf{SNARG}$ is universal assuming the security of a (leveled or unleveled) fully homomorphic encryption ($\\mathsf{FHE}$) scheme as well as a batch argument ($\\mathsf{BARG}$) scheme. Specifically, for any choice of parameters $\\ell$ and $L$, we construct a candidate $\\mathsf{SNARG}$ scheme for any $\\mathsf{NP}$ language $\\mathcal{L}$ with the following properties: - the proof length is $\\ell\\cdot \\mathsf{poly}(\\lambda)$, - the common reference string $\\mathsf{crs}$ has length $L\\cdot \\mathsf{poly}(\\lambda)$, and - the setup is transparent (no private randomness). We prove that this $\\mathsf{SNARG}$ has non-adaptive soundness assuming the existence of any $\\mathsf{SNARG}$ where the proof size is $\\ell$, the $\\mathsf{crs}$ size is $L$, and there is a size $L$ Extended Frege ($\\mathcal{EF}$) proof of completeness for the $\\mathsf{SNARG}$. Moreover, we can relax the underlying $\\mathsf{SNARG}$ to be any 2-message privately verifiable argument where the first message is of length $L$ and the second message is of length $\\ell$. This yields new $\\mathsf{SNARG}$ constructions based on any ``$\\mathcal{EF}$-friendly'' designated-verifier $\\mathsf{SNARG}$ or witness encryption scheme. We emphasize that our $\\mathsf{SNARG}$ is universal in the sense that it does not depend on the argument system. We show several new implications of this construction that do not reference proof complexity: - a non-adaptive $\\mathsf{SNARG}$ for $\\mathsf{NP}$ with transparent $\\mathsf{crs}$ from evasive $\\mathsf{LWE}$ and $\\mathsf{LWE}$. This gives a candidate lattice-based $\\mathsf{SNARG}$ for $\\mathsf{NP}$. - a non-adaptive $\\mathsf{SNARG}$ for $\\mathsf{NP}$ with transparent $\\mathsf{crs}$ assuming the (non-explicit) existence of any $\\mathsf{iO}$ and $\\mathsf{LWE}$. - a non-adaptive $\\mathsf{SNARG}$ for $\\mathsf{NP}$ with a short and transparent (i.e., uniform) $\\mathsf{crs}$ assuming $\\mathsf{LWE}$, $\\mathsf{FHE}$ and the (non-explicit) existence of any hash function that makes Micali's $\\mathsf{SNARG}$ construction sound. - a non-adaptive $\\mathsf{SNARG}$ for languages such as $\\mathsf{QR}$ and $\\overline{\\mathsf{DCR}}$ assuming only $\\mathsf{LWE}$. In the setting of adaptive soundness, we show how to convert any designated verifier $\\mathsf{SNARG}$ into publicly verifiable $\\mathsf{SNARG}$, assuming the underlying designated verifier $\\mathsf{SNARG}$ has an $\\mathcal{EF}$ proof of completeness. As a corollary, we construct an adaptive $\\mathsf{SNARG}$ for $\\mathsf{UP}$ with a transparent $\\mathsf{crs}$ assuming subexponential $\\mathsf{LWE}$ and evasive $\\mathsf{LWE}$. We prove our results by extending the encrypt-hash-and-$\\mathsf{BARG}$ paradigm of [Jin-Kalai-Lombardi-Vaikuntanathan, STOC '24]."
+    "abstract": "We give new constructions of succinct non-interactive arguments ($\\mathsf{SNARG}$s) for $\\mathsf{NP}$ in the settings of both non-adaptive and adaptive soundness. Our construction of non-adaptive $\\mathsf{SNARG}$ is universal assuming the security of a (leveled or unleveled) fully homomorphic encryption ($\\mathsf{FHE}$) scheme as well as a batch argument ($\\mathsf{BARG}$) scheme. Specifically, for any choice of parameters $\\ell$ and $L$, we construct a candidate $\\mathsf{SNARG}$ scheme for any $\\mathsf{NP}$ language $\\mathcal{L}$ with the following properties: - the proof length is $\\ell\\cdot \\mathsf{poly}(\\lambda)$, - the common reference string $\\mathsf{crs}$ has length $L\\cdot \\mathsf{poly}(\\lambda)$, and - the setup is transparent (no private randomness). We prove that this $\\mathsf{SNARG}$ has non-adaptive soundness assuming the existence of any $\\mathsf{SNARG}$ where the proof size is $\\ell$, the $\\mathsf{crs}$ size is $L$, and there is a size $L$ Extended Frege ($\\mathcal{EF}$) proof of completeness for the $\\mathsf{SNARG}$. Moreover, we can relax the underlying $\\mathsf{SNARG}$ to be any 2-message privately verifiable argument where the first message is of length $L$ and the second message is of length $\\ell$. This yields new $\\mathsf{SNARG}$ constructions based on any ``$\\mathcal{EF}$-friendly'' designated-verifier $\\mathsf{SNARG}$ or witness encryption scheme. We emphasize that our $\\mathsf{SNARG}$ is universal in the sense that it does not depend on the argument system. We show several new implications of this construction that do not reference proof complexity: - a non-adaptive $\\mathsf{SNARG}$ for $\\mathsf{NP}$ with transparent $\\mathsf{crs}$ from evasive $\\mathsf{LWE}$ and $\\mathsf{LWE}$. This gives a candidate lattice-based $\\mathsf{SNARG}$ for $\\mathsf{NP}$. - a non-adaptive $\\mathsf{SNARG}$ for $\\mathsf{NP}$ with transparent $\\mathsf{crs}$ assuming the (non-explicit) existence of any $\\mathsf{iO}$ and $\\mathsf{LWE}$. - a non-adaptive $\\mathsf{SNARG}$ for $\\mathsf{NP}$ with a short and transparent (i.e., uniform) $\\mathsf{crs}$ assuming $\\mathsf{LWE}$, $\\mathsf{FHE}$ and the (non-explicit) existence of any hash function that makes Micali's $\\mathsf{SNARG}$ construction sound. - a non-adaptive $\\mathsf{SNARG}$ for languages such as $\\mathsf{QR}$ and $\\overline{\\mathsf{DCR}}$ assuming only $\\mathsf{LWE}$. In the setting of adaptive soundness, we show how to convert any designated verifier $\\mathsf{SNARG}$ into publicly verifiable $\\mathsf{SNARG}$, assuming the underlying designated verifier $\\mathsf{SNARG}$ has an $\\mathcal{EF}$ proof of completeness. As a corollary, we construct an adaptive $\\mathsf{SNARG}$ for $\\mathsf{UP}$ with a transparent $\\mathsf{crs}$ assuming subexponential $\\mathsf{LWE}$ and evasive $\\mathsf{LWE}$. We prove our results by extending the encrypt-hash-and-$\\mathsf{BARG}$ paradigm of [Jin-Kalai-Lombardi-Vaikuntanathan, STOC '24].",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2024/2015.pdf",
+      "checked": "2027-01-01",
+      "revision": "2024-12-13",
+      "status": "unavailable"
+    }
   },
   {
     "id": "snargs-lwe",
@@ -244,10 +340,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2024/956"
+        "url": "https://eprint.iacr.org/2024/956",
+        "revision": "2024-06-14",
+        "submitted": "2024-06-14"
       }
     ],
-    "abstract": "We construct a succinct non-interactive argument (SNARG) system for every NP language $\\mathcal{L}$ that has a propositional proof of non-membership for each $x\\notin \\mathcal{L}$. The soundness of our SNARG system relies on the hardness of the learning with errors (LWE) problem. The common reference string (CRS) in our construction grows with the space required to verify the propositional proof, and the size of the proof grows poly-logarithmically in the length of the propositional proof. Unlike most of the literature on SNARGs, our result implies SNARGs for languages $\\mathcal L$ with proof length shorter than logarithmic in the deterministic time complexity of $\\mathcal L$. Our SNARG improves over prior SNARGs for such ``hard'' NP languages (Sahai and Waters, STOC 2014, Jain and Jin, FOCS 2022) in several ways: - For languages with polynomial-length propositional proofs of non-membership, our SNARGs are based on a single, polynomial-time falsifiable assumption, namely LWE. - Our construction handles propositional proofs of super-polynomial length, as long as they have bounded space, under the subexponential LWE assumption. - Our SNARGs have a transparent setup, meaning that no private randomness is required to generate the CRS. Moreover, our approach departs dramatically from these prior works: we show how to design SNARGs for hard languages without publishing a program (in the CRS) that has the power to verify $\\mathsf{NP}$ witnesses. The key new idea in our cryptographic construction is what we call a ``locally unsatisfiable extension'' of the $\\mathsf{NP}$ verification circuit $\\{C_x\\}_x$. We say that an $\\mathsf{NP}$ verifier has a locally unsatisfiable extension if for every $x\\not\\in \\mathcal L$, there exists an extension $E_x$ of $C_x$ that is not even locally satisfiable in the sense of a local assignment generator [Paneth-Rothblum, TCC 2017]. Crucially, we allow $E_x$ to be depend arbitrarily on $x$ rather than being efficiently constructible. In this work, we show -- via a ``hash-and-BARG'' for a hidden, encrypted computation -- how to build SNARGs for all languages with locally unsatisfiable extensions. We additionally show that propositional proofs of unsatisfiability generically imply the existence of locally unsatisfiable extensions, which allows us to deduce our main results. As an illustrative example, our results imply a SNARG for the decisional Diffie-Hellman (DDH) language under the LWE assumption."
+    "abstract": "We construct a succinct non-interactive argument (SNARG) system for every NP language $\\mathcal{L}$ that has a propositional proof of non-membership for each $x\\notin \\mathcal{L}$. The soundness of our SNARG system relies on the hardness of the learning with errors (LWE) problem. The common reference string (CRS) in our construction grows with the space required to verify the propositional proof, and the size of the proof grows poly-logarithmically in the length of the propositional proof. Unlike most of the literature on SNARGs, our result implies SNARGs for languages $\\mathcal L$ with proof length shorter than logarithmic in the deterministic time complexity of $\\mathcal L$. Our SNARG improves over prior SNARGs for such ``hard'' NP languages (Sahai and Waters, STOC 2014, Jain and Jin, FOCS 2022) in several ways: - For languages with polynomial-length propositional proofs of non-membership, our SNARGs are based on a single, polynomial-time falsifiable assumption, namely LWE. - Our construction handles propositional proofs of super-polynomial length, as long as they have bounded space, under the subexponential LWE assumption. - Our SNARGs have a transparent setup, meaning that no private randomness is required to generate the CRS. Moreover, our approach departs dramatically from these prior works: we show how to design SNARGs for hard languages without publishing a program (in the CRS) that has the power to verify $\\mathsf{NP}$ witnesses. The key new idea in our cryptographic construction is what we call a ``locally unsatisfiable extension'' of the $\\mathsf{NP}$ verification circuit $\\{C_x\\}_x$. We say that an $\\mathsf{NP}$ verifier has a locally unsatisfiable extension if for every $x\\not\\in \\mathcal L$, there exists an extension $E_x$ of $C_x$ that is not even locally satisfiable in the sense of a local assignment generator [Paneth-Rothblum, TCC 2017]. Crucially, we allow $E_x$ to be depend arbitrarily on $x$ rather than being efficiently constructible. In this work, we show -- via a ``hash-and-BARG'' for a hidden, encrypted computation -- how to build SNARGs for all languages with locally unsatisfiable extensions. We additionally show that propositional proofs of unsatisfiability generically imply the existence of locally unsatisfiable extensions, which allows us to deduce our main results. As an illustrative example, our results imply a SNARG for the decisional Diffie-Hellman (DDH) language under the LWE assumption.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2024/956.pdf",
+      "checked": "2027-01-01",
+      "revision": "2024-06-14",
+      "status": "unavailable"
+    }
   },
   {
     "id": "one-query-lower-bound",
@@ -266,19 +371,33 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2023/1602"
+        "url": "https://eprint.iacr.org/2023/1602",
+        "revision": "2023-10-17",
+        "submitted": "2023-10-16"
       },
       {
         "url": "https://arxiv.org/abs/2310.08870",
-        "label": "arXiv"
+        "label": "arXiv",
+        "revision": "2023-10-13T05:39:42Z",
+        "submitted": "2023-10-13"
       }
     ],
-    "abstract": "The Unitary Synthesis Problem (Aaronson-Kuperberg 2007) asks whether any $n$-qubit unitary $U$ can be implemented by an efficient quantum algorithm $A$ augmented with an oracle that computes an arbitrary Boolean function $f$. In other words, can the task of implementing any unitary be efficiently reduced to the task of implementing any Boolean function? In this work, we prove a one-query lower bound for unitary synthesis. We show that there exist unitaries $U$ such that no quantum polynomial-time oracle algorithm $A^f$ can implement $U$, even approximately, if it only makes one (quantum) query to $f$. Our approach also has implications for quantum cryptography: we prove (relative to a random oracle) the existence of quantum cryptographic primitives that remain secure against all one-query adversaries $A^{f}$. Since such one-query algorithms can decide any language, solve any classical search problem, and even prepare any quantum state, our result suggests that implementing random unitaries and breaking quantum cryptography may be harder than all of these tasks. To prove this result, we formulate unitary synthesis as an efficient challenger-adversary game, which enables proving lower bounds by analyzing the maximum success probability of an adversary $A^f$. Our main technical insight is to identify a natural spectral relaxation of the one-query optimization problem, which we bound using tools from random matrix theory. We view our framework as a potential avenue to rule out polynomial-query unitary synthesis, and we state conjectures in this direction.",
+    "abstract": "The Unitary Synthesis Problem (Aaronson-Kuperberg 2007) asks whether any $n$-qubit unitary $U$ can be implemented by an efficient quantum algorithm $A$ augmented with an oracle that computes an arbitrary Boolean function $f$ . In other words, can the task of implementing any unitary be efficiently reduced to the task of implementing any Boolean function? In this work, we prove a one-query lower bound for unitary synthesis. We show that there exist unitaries $U$ such that no quantum polynomial-time oracle algorithm Af can implement $U$ , even approximately, if it only makes one (quantum) query to $f$ . Our approach also has implications for quantum cryptography: we prove (relative to a random oracle) the existence of quantum cryptographic primitives that remain secure against all one-query adversaries Af . Since such one-query algorithms can decide any language, solve any classical search problem, and even prepare any quantum state, our result suggests that implementing random unitaries and breaking quantum cryptography may be harder than all of these tasks. To prove this result, we formulate unitary synthesis as an efficient challenger-adversary game, which enables proving lower bounds by analyzing the maximum success probability of an adversary Af . Our main technical insight is to identify a natural spectral relaxation of the one-query optimization problem, which we bound using tools from random matrix theory. We view our framework as a potential avenue to rule out polynomial-query unitary synthesis, and we state conjectures in this direction.\n\n∗\n\nPrinceton. Email: alex.lombardi@princeton.edu. Research was done in part while the author was a SimonsBerkeley Postdoctoral Fellow. † Simons Institute & UC Berkeley. Email: fermima1@gmail.com. ‡ UC Berkeley. Email: jswright@berkeley.edu.",
     "arxiv_categories": [
       "cs.CC",
       "cs.CR",
       "quant-ph"
-    ]
+    ],
+    "abstract_origin": "pdf",
+    "abstract_source": "https://arxiv.org/pdf/2310.08870",
+    "abstract_format_source": "https://arxiv.org/abs/2310.08870",
+    "abstract_pdf": {
+      "url": "https://arxiv.org/pdf/2310.08870",
+      "checked": "2027-01-01",
+      "revision": "2023-10-13T05:39:42Z",
+      "sha256": "2b9e221a8df2038dee0c0e9192ecd0c12f6845bef3ddf22a5b08ace5b80f3eea",
+      "status": "math_review"
+    }
   },
   {
     "id": "monotone-batch-np",
@@ -298,10 +417,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2023/1050"
+        "url": "https://eprint.iacr.org/2023/1050",
+        "revision": "2023-07-05",
+        "submitted": "2023-07-05"
       }
     ],
-    "abstract": "We construct a succinct non-interactive argument ($\\mathsf{SNARG}$) for the class of monotone policy batch $\\mathsf{NP}$ languages under the Learning with Errors ($\\mathsf{LWE}$) assumption. This class is a subclass of $\\mathsf{NP}$ that is associated with a monotone function~$f:\\{0,1\\}^k\\rightarrow\\{0,1\\}$ and an $\\mathsf{NP}$ language $\\mathcal L$, and contains instances $(x_1,\\ldots,x_k)$ such that $f(b_1,\\ldots,b_k)=1$ where $b_j=1$ if and only if $x_j\\in \\mathcal L$. Our $\\mathsf{SNARG}$s are arguments of knowledge in the non-adaptive setting, and satisfy a new notion of somewhere extractability against adaptive adversaries. This is the first $\\mathsf{SNARG}$ under standard hardness assumptions for a sub-class of $\\mathsf{NP}$ that is not known to have a (computational) non-signaling $\\mathsf{PCP}$ with small locality. Indeed, our approach necessarily departs from the known framework of constructing $\\mathsf{SNARG}$s dating back to [Kalai-Raz-Rothblum, STOC '13] Our construction combines existing quasi-arguments for $\\mathsf{NP}$ (based on batch arguments for $\\mathsf{NP}$) with a novel ingredient which we call a predicate-extractable hash ($\\mathsf{PEH}$) family. This notion generalizes the notion of a somewhere extractable hash. Whereas a somewhere extractable hash allows to extract a single input coordinate, our $\\mathsf{PEH}$ extracts a global property of the input. We view this primitive to be of independent interest, and believe that it will find other applications."
+    "abstract": "We construct a succinct non-interactive argument ($\\mathsf{SNARG}$) for the class of monotone policy batch $\\mathsf{NP}$ languages under the Learning with Errors ($\\mathsf{LWE}$) assumption. This class is a subclass of $\\mathsf{NP}$ that is associated with a monotone function~$f:\\{0,1\\}^k\\rightarrow\\{0,1\\}$ and an $\\mathsf{NP}$ language $\\mathcal L$, and contains instances $(x_1,\\ldots,x_k)$ such that $f(b_1,\\ldots,b_k)=1$ where $b_j=1$ if and only if $x_j\\in \\mathcal L$. Our $\\mathsf{SNARG}$s are arguments of knowledge in the non-adaptive setting, and satisfy a new notion of somewhere extractability against adaptive adversaries. This is the first $\\mathsf{SNARG}$ under standard hardness assumptions for a sub-class of $\\mathsf{NP}$ that is not known to have a (computational) non-signaling $\\mathsf{PCP}$ with small locality. Indeed, our approach necessarily departs from the known framework of constructing $\\mathsf{SNARG}$s dating back to [Kalai-Raz-Rothblum, STOC '13] Our construction combines existing quasi-arguments for $\\mathsf{NP}$ (based on batch arguments for $\\mathsf{NP}$) with a novel ingredient which we call a predicate-extractable hash ($\\mathsf{PEH}$) family. This notion generalizes the notion of a somewhere extractable hash. Whereas a somewhere extractable hash allows to extract a single input coordinate, our $\\mathsf{PEH}$ extracts a global property of the input. We view this primitive to be of independent interest, and believe that it will find other applications.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2023/1050.pdf",
+      "checked": "2027-01-01",
+      "revision": "2023-07-05",
+      "status": "unavailable"
+    }
   },
   {
     "id": "batch-arguments",
@@ -320,10 +448,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2022/1320"
+        "url": "https://eprint.iacr.org/2022/1320",
+        "revision": "2022-10-05",
+        "submitted": "2022-10-05"
       }
     ],
-    "abstract": "We show how to generically improve the succinctness of non-interactive publicly verifiable batch argument ($\\mathsf{BARG}$) systems. In particular, we show (under a mild additional assumption) how to convert a $\\mathsf{BARG}$ that generates proofs of length $\\mathsf{poly} (m)\\cdot k^{1-\\epsilon}$, where $m$ is the length of a single instance and $k$ is the number of instances being batched, into one that generates proofs of length $\\mathsf{poly} (m)\\cdot \\mathsf{poly} \\log k$, which is the gold standard for succinctness of $\\mathsf{BARG}$s. By prior work, such $\\mathsf{BARG}$s imply the existence of $\\mathsf{SNARG}$s for deterministic time $T$ computation with optimal succinctness $\\mathsf{poly}\\log T$. Our result reduces the long-standing challenge of building publicly-verifiable delegation schemes to a much easier problem: building a batch argument system that beats the trivial construction. It also immediately implies new constructions of $\\mathsf{BARG}$s and $\\mathsf{SNARG}$s with polylogarithmic succinctness based on either bilinear maps or a combination of the $\\mathsf{DDH}$ and $\\mathsf{QR}$ assumptions. Along the way, we prove an equivalence between $\\mathsf{BARG}$s and a new notion of $\\mathsf{SNARG}$s for (deterministic) $\\mathsf{RAM}$ computations that we call ``flexible $\\mathsf{RAM}$ $\\mathsf{SNARG}$s with partial input soundness.\" This is the first demonstration that $\\mathsf{SNARG}$s for deterministic computation (of any kind) imply $\\mathsf{BARG}$s. Our $\\mathsf{RAM}$ $\\mathsf{SNARG}$ notion is of independent interest and has already been used in a recent work on constructing rate-1 $\\mathsf{BARG}$s (Devadas et. al. FOCS 2022)."
+    "abstract": "We show how to generically improve the succinctness of non-interactive publicly verifiable batch argument ($\\mathsf{BARG}$) systems. In particular, we show (under a mild additional assumption) how to convert a $\\mathsf{BARG}$ that generates proofs of length $\\mathsf{poly} (m)\\cdot k^{1-\\epsilon}$, where $m$ is the length of a single instance and $k$ is the number of instances being batched, into one that generates proofs of length $\\mathsf{poly} (m)\\cdot \\mathsf{poly} \\log k$, which is the gold standard for succinctness of $\\mathsf{BARG}$s. By prior work, such $\\mathsf{BARG}$s imply the existence of $\\mathsf{SNARG}$s for deterministic time $T$ computation with optimal succinctness $\\mathsf{poly}\\log T$. Our result reduces the long-standing challenge of building publicly-verifiable delegation schemes to a much easier problem: building a batch argument system that beats the trivial construction. It also immediately implies new constructions of $\\mathsf{BARG}$s and $\\mathsf{SNARG}$s with polylogarithmic succinctness based on either bilinear maps or a combination of the $\\mathsf{DDH}$ and $\\mathsf{QR}$ assumptions. Along the way, we prove an equivalence between $\\mathsf{BARG}$s and a new notion of $\\mathsf{SNARG}$s for (deterministic) $\\mathsf{RAM}$ computations that we call ``flexible $\\mathsf{RAM}$ $\\mathsf{SNARG}$s with partial input soundness.\" This is the first demonstration that $\\mathsf{SNARG}$s for deterministic computation (of any kind) imply $\\mathsf{BARG}$s. Our $\\mathsf{RAM}$ $\\mathsf{SNARG}$ notion is of independent interest and has already been used in a recent work on constructing rate-1 $\\mathsf{BARG}$s (Devadas et. al. FOCS 2022).",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2022/1320.pdf",
+      "checked": "2027-01-01",
+      "revision": "2022-10-05",
+      "status": "unavailable"
+    }
   },
   {
     "id": "quantum-advantage",
@@ -342,10 +479,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2022/400"
+        "url": "https://eprint.iacr.org/2022/400",
+        "revision": "2022-03-28",
+        "submitted": "2022-03-28"
       }
     ],
-    "abstract": "We show a general method of compiling any $k$-prover non-local game into a single-prover interactive game maintaining the same (quantum) completeness and (classical) soundness guarantees (up to negligible additive factors in a security parameter). Our compiler uses any quantum homomorphic encryption scheme (Mahadev, FOCS 2018; Brakerski, CRYPTO 2018) satisfying a natural form of correctness with respect to auxiliary (quantum) input. The homomorphic encryption scheme is used as a cryptographic mechanism to simulate the effect of spatial separation, and is required to evaluate $k-1$ prover strategies (out of $k$) on encrypted queries. In conjunction with the rich literature on (entangled) multi-prover non-local games starting from the celebrated CHSH game (Clauser, Horne, Shimonyi and Holt, Physical Review Letters 1969), our compiler gives a broad framework for constructing mechanisms to classically verify quantum advantage."
+    "abstract": "We show a general method of compiling any $k$-prover non-local game into a single-prover interactive game maintaining the same (quantum) completeness and (classical) soundness guarantees (up to negligible additive factors in a security parameter). Our compiler uses any quantum homomorphic encryption scheme (Mahadev, FOCS 2018; Brakerski, CRYPTO 2018) satisfying a natural form of correctness with respect to auxiliary (quantum) input. The homomorphic encryption scheme is used as a cryptographic mechanism to simulate the effect of spatial separation, and is required to evaluate $k-1$ prover strategies (out of $k$) on encrypted queries. In conjunction with the rich literature on (entangled) multi-prover non-local games starting from the celebrated CHSH game (Clauser, Horne, Shimonyi and Holt, Physical Review Letters 1969), our compiler gives a broad framework for constructing mechanisms to classically verify quantum advantage.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2022/400.pdf",
+      "checked": "2027-01-01",
+      "revision": "2022-03-28",
+      "status": "unavailable"
+    }
   },
   {
     "id": "ddh-snargs",
@@ -363,10 +509,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2022/1409"
+        "url": "https://eprint.iacr.org/2022/1409",
+        "revision": "2022-10-18",
+        "submitted": "2022-10-18"
       }
     ],
-    "abstract": "We construct succinct non-interactive arguments (SNARGs) for bounded-depth computations assuming that the decisional Diffie-Hellman (DDH) problem is sub-exponentially hard. This is the first construction of such SNARGs from a Diffie-Hellman assumption. Our SNARG is also unambiguous: for every (true) statement $x$, it is computationally hard to find any accepting proof for $x$ other than the proof produced by the prescribed prover strategy. We obtain our result by showing how to instantiate the Fiat-Shamir heuristic, under DDH, for a variant of the Goldwasser-Kalai-Rothblum (GKR) interactive proof system. Our new technical contributions are (1) giving a $TC^0$ circuit family for finding roots of cubic polynomials over a special family of characteristic $2$ fields (Healy-Viola, STACS '06) and (2) constructing a variant of the GKR protocol whose invocations of the sumcheck protocol (Lund-Fortnow-Karloff-Nisan, STOC '90) only involve degree $3$ polynomials over said fields. Along the way, since we can instantiate Fiat-Shamir for certain variants of the sumcheck protocol, we also show the existence of (sub-exponentially) computationally hard problems in the complexity class $\\mathsf{PPAD}$, assuming the sub-exponential hardness of DDH. Previous $\\mathsf{PPAD}$ hardness results all required either bilinear maps or the learning with errors assumption."
+    "abstract": "We construct succinct non-interactive arguments (SNARGs) for bounded-depth computations assuming that the decisional Diffie-Hellman (DDH) problem is sub-exponentially hard. This is the first construction of such SNARGs from a Diffie-Hellman assumption. Our SNARG is also unambiguous: for every (true) statement $x$, it is computationally hard to find any accepting proof for $x$ other than the proof produced by the prescribed prover strategy. We obtain our result by showing how to instantiate the Fiat-Shamir heuristic, under DDH, for a variant of the Goldwasser-Kalai-Rothblum (GKR) interactive proof system. Our new technical contributions are (1) giving a $TC^0$ circuit family for finding roots of cubic polynomials over a special family of characteristic $2$ fields (Healy-Viola, STACS '06) and (2) constructing a variant of the GKR protocol whose invocations of the sumcheck protocol (Lund-Fortnow-Karloff-Nisan, STOC '90) only involve degree $3$ polynomials over said fields. Along the way, since we can instantiate Fiat-Shamir for certain variants of the sumcheck protocol, we also show the existence of (sub-exponentially) computationally hard problems in the complexity class $\\mathsf{PPAD}$, assuming the sub-exponential hardness of DDH. Previous $\\mathsf{PPAD}$ hardness results all required either bilinear maps or the learning with errors assumption.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2022/1409.pdf",
+      "checked": "2027-01-01",
+      "revision": "2022-10-18",
+      "status": "unavailable"
+    }
   },
   {
     "id": "ppad-lwe",
@@ -388,10 +543,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2022/1272"
+        "url": "https://eprint.iacr.org/2022/1272",
+        "revision": "2022-09-26",
+        "submitted": "2022-09-26"
       }
     ],
-    "abstract": "One of the most fundamental results in game theory is that every finite strategic game has a Nash equilibrium, an assignment of (randomized) strategies to players with the stability property that no individual player can benefit from deviating from the assigned strategy. It is not known how to efficiently compute such a Nash equilibrium --- the computational complexity of this task is characterized by the class PPAD, but the relation of PPAD to other problems and well-known complexity classes is not precisely understood. In recent years there has been mounting evidence, based on cryptographic tools and techniques, showing the hardness of PPAD. We continue this line of research by showing that PPAD is as hard as learning with errors (LWE) and the iterated squaring (IS) problem, two standard problems in cryptography. Our work improves over prior hardness results that relied either on (1) sub-exponential assumptions, or (2) relied on ``obfustopia,'' which can currently be based on a particular combination of three assumptions. Our work additionally establishes public-coin hardness for PPAD (computational hardness for a publicly sampleable distribution of instances) that seems out of reach of the obfustopia approach. Following the work of Choudhuri et al. (STOC 2019) and subsequent works, our hardness result is obtained by constructing an unambiguous and incrementally-updatable succinct non-interactive argument for IS, whose soundness relies on polynomial hardness of LWE. The result also implies a verifiable delay function with unique proofs, which may be of independent interest."
+    "abstract": "One of the most fundamental results in game theory is that every finite strategic game has a Nash equilibrium, an assignment of (randomized) strategies to players with the stability property that no individual player can benefit from deviating from the assigned strategy. It is not known how to efficiently compute such a Nash equilibrium --- the computational complexity of this task is characterized by the class PPAD, but the relation of PPAD to other problems and well-known complexity classes is not precisely understood. In recent years there has been mounting evidence, based on cryptographic tools and techniques, showing the hardness of PPAD. We continue this line of research by showing that PPAD is as hard as learning with errors (LWE) and the iterated squaring (IS) problem, two standard problems in cryptography. Our work improves over prior hardness results that relied either on (1) sub-exponential assumptions, or (2) relied on ``obfustopia,'' which can currently be based on a particular combination of three assumptions. Our work additionally establishes public-coin hardness for PPAD (computational hardness for a publicly sampleable distribution of instances) that seems out of reach of the obfustopia approach. Following the work of Choudhuri et al. (STOC 2019) and subsequent works, our hardness result is obtained by constructing an unambiguous and incrementally-updatable succinct non-interactive argument for IS, whose soundness relies on polynomial hardness of LWE. The result also implies a verifiable delay function with unique proofs, which may be of independent interest.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2022/1272.pdf",
+      "checked": "2027-01-01",
+      "revision": "2022-09-26",
+      "status": "unavailable"
+    }
   },
   {
     "id": "pq-insecurity",
@@ -410,10 +574,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2022/869"
+        "url": "https://eprint.iacr.org/2022/869",
+        "revision": "2022-09-20",
+        "submitted": "2022-07-03"
       }
     ],
-    "abstract": "We show that for many fundamental cryptographic primitives, proving classical security under the learning-with-errors (LWE) assumption, does not imply post-quantum security. This is despite the fact that LWE is widely believed to be post-quantum secure, and our work does not give any evidence otherwise. Instead, it shows that post-quantum insecurity can arise inside cryptographic constructions, even if the assumptions are post-quantum secure. Concretely, our work provides (contrived) constructions of pseudorandom functions, CPA-secure symmetric-key encryption, message-authentication codes, signatures, and CCA-secure public-key encryption schemes, all of which are proven to be classically secure under LWE via black-box reductions, but demonstrably fail to be post-quantum secure. All of these cryptosystems are stateless and non-interactive, but their security is defined via an interactive game that allows the attacker to make oracle queries to the cryptosystem. The polynomial-time quantum attacker can break these schemes by only making a few classical queries to the cryptosystem, and in some cases, a single query suffices. Previously, we only had examples of post-quantum insecurity under post-quantum assumptions for stateful/interactive protocols. Moreover, there appears to be a folklore belief that for stateless/non-interactive cryptosystems with black-box proofs of security, a quantum attack against the scheme should translate into a quantum attack on the assumption. This work shows otherwise. Our main technique is to carefully embed interactive protocols inside the interactive security games of the above primitives. As a result of independent interest, we also show a 3-round quantum disclosure of secrets (QDS) protocol between a classical sender and a receiver, where a quantum receiver learns a secret message in the third round but, assuming LWE, a classical receiver does not."
+    "abstract": "We show that for many fundamental cryptographic primitives, proving classical security under the learning-with-errors (LWE) assumption, does not imply post-quantum security. This is despite the fact that LWE is widely believed to be post-quantum secure, and our work does not give any evidence otherwise. Instead, it shows that post-quantum insecurity can arise inside cryptographic constructions, even if the assumptions are post-quantum secure. Concretely, our work provides (contrived) constructions of pseudorandom functions, CPA-secure symmetric-key encryption, message-authentication codes, signatures, and CCA-secure public-key encryption schemes, all of which are proven to be classically secure under LWE via black-box reductions, but demonstrably fail to be post-quantum secure. All of these cryptosystems are stateless and non-interactive, but their security is defined via an interactive game that allows the attacker to make oracle queries to the cryptosystem. The polynomial-time quantum attacker can break these schemes by only making a few classical queries to the cryptosystem, and in some cases, a single query suffices. Previously, we only had examples of post-quantum insecurity under post-quantum assumptions for stateful/interactive protocols. Moreover, there appears to be a folklore belief that for stateless/non-interactive cryptosystems with black-box proofs of security, a quantum attack against the scheme should translate into a quantum attack on the assumption. This work shows otherwise. Our main technique is to carefully embed interactive protocols inside the interactive security games of the above primitives. As a result of independent interest, we also show a 3-round quantum disclosure of secrets (QDS) protocol between a classical sender and a receiver, where a quantum receiver learns a secret message in the third round but, assuming LWE, a classical receiver does not.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2022/869.pdf",
+      "checked": "2027-01-01",
+      "revision": "2022-09-20",
+      "status": "unavailable"
+    }
   },
   {
     "id": "pq-zero-knowledge",
@@ -432,18 +605,31 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2021/1543"
+        "url": "https://eprint.iacr.org/2021/1543",
+        "revision": "2022-09-23",
+        "submitted": "2021-11-23"
       },
       {
         "url": "https://arxiv.org/abs/2111.12257",
-        "label": "arXiv"
+        "label": "arXiv",
+        "revision": "2021-11-24T04:11:56Z",
+        "submitted": "2021-11-24"
       }
     ],
-    "abstract": "When do classical zero-knowledge protocols remain secure against quantum attacks? In this work, we develop the techniques, tools, and abstractions necessary to answer this question for foundational protocols: 1) We prove that the Goldreich-Micali-Wigderson protocol for graph non-isomorphism and the Feige-Shamir protocol for NP remain zero-knowledge against quantum adversaries. At the heart of our proof is a new quantum rewinding technique that enables extracting information from multiple invocations of a quantum adversary without disturbing its state. 2) We prove that the Goldreich-Kahan protocol for NP is post-quantum zero knowledge using a simulator that can be seen as a natural quantum extension of the classical simulator. Our results achieve negligible simulation error, appearing to contradict a recent impossibility result due to Chia-Chung-Liu-Yamakawa (FOCS 2021). This brings us to our final contribution: 3) We introduce coherent-runtime expected quantum polynomial time, a simulation notion that (1) precisely captures all of our zero-knowledge simulators, (2) cannot break any polynomial hardness assumptions, (3) implies strict polynomial-time epsilon-simulation and (4) is not subject to the CCLY impossibility. In light of our positive results and the CCLY negative results, we propose coherent-runtime simulation to be the appropriate quantum analogue of classical expected polynomial-time simulation.",
+    "abstract": "A major difficulty in quantum rewinding is the fact that measurement is destructive: extracting information from a quantum state irreversibly changes it. This is especially problematic in the context of zero-knowledge simulation, where preserving the adversary’s state is essential. In this work, we develop new techniques for quantum rewinding in the context of extraction and zero-knowledge simulation: 1. We show how to extract information from a quantum adversary by rewinding it without disturbing its internal state. We use this technique to prove that important interactive protocols, such as the Goldreich-Micali-Wigderson protocol for graph non-isomorphism and the Feige-Shamir protocol for NP, are zero-knowledge against quantum adversaries. 2. We prove that the Goldreich-Kahan protocol for NP is post-quantum zero knowledge using a simulator that can be seen as a natural quantum extension of the classical simulator. Our results achieve (constant-round) black-box zero-knowledge with negligible simulation error, appearing to contradict a recent impossibility result due to Chia-Chung-Liu-Yamakawa (FOCS 2021). This brings us to our final contribution: 3. We introduce coherent-runtime expected quantum polynomial time, a computational model that (1) captures all of our zero-knowledge simulators, (2) cannot break any polynomial hardness assumptions, and (3) is not subject to the CCLY impossibility. In light of our positive results and the CCLY negative results, we propose coherent-runtime simulation to be the right quantum analogue of classical expected polynomial-time simulation.",
     "arxiv_categories": [
       "cs.CR",
       "quant-ph"
-    ]
+    ],
+    "abstract_origin": "pdf",
+    "abstract_source": "https://arxiv.org/pdf/2111.12257",
+    "abstract_pdf": {
+      "url": "https://arxiv.org/pdf/2111.12257",
+      "checked": "2027-01-01",
+      "revision": "2021-11-24T04:11:56Z",
+      "sha256": "89ef5d6e7862aee8be69c8fbe106c674e1d12571fa1ea33cb9b246f9dcdd12d1",
+      "status": "extracted"
+    }
   },
   {
     "id": "verification-quantum",
@@ -466,18 +652,30 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2022/857"
+        "url": "https://eprint.iacr.org/2022/857",
+        "revision": "2022-06-29",
+        "submitted": "2022-06-28"
       },
       {
         "url": "https://arxiv.org/abs/2206.14929",
-        "label": "arXiv"
+        "label": "arXiv",
+        "revision": "2022-06-29T22:19:12Z",
+        "submitted": "2022-06-29"
       }
     ],
     "abstract": "We construct a classically verifiable succinct interactive argument for quantum computation (BQP) with communication complexity and verifier runtime that are poly-logarithmic in the runtime of the BQP computation (and polynomial in the security parameter). Our protocol is secure assuming the post-quantum security of indistinguishability obfuscation (iO) and Learning with Errors (LWE). This is the first succinct argument for quantum computation in the plain model; prior work (Chia-Chung-Yamakawa, TCC '20) requires both a long common reference string and non-black-box use of a hash function modeled as a random oracle. At a technical level, we revisit the framework for constructing classically verifiable quantum computation (Mahadev, FOCS '18). We give a self-contained, modular proof of security for Mahadev's protocol, which we believe is of independent interest. Our proof readily generalizes to a setting in which the verifier's first message (which consists of many public keys) is compressed. Next, we formalize this notion of compressed public keys; we view the object as a generalization of constrained/programmable PRFs and instantiate it based on indistinguishability obfuscation. Finally, we compile the above protocol into a fully succinct argument using a (sufficiently composable) succinct argument of knowledge for NP. Using our framework, we achieve several additional results, including - Succinct arguments for QMA (given multiple copies of the witness), - Succinct non-interactive arguments for BQP (or QMA) in the quantum random oracle model, and - Succinct batch arguments for BQP (or QMA) assuming post-quantum LWE (without iO).",
     "arxiv_categories": [
       "cs.CR",
       "quant-ph"
-    ]
+    ],
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://arxiv.org/pdf/2206.14929",
+      "checked": "2027-01-01",
+      "revision": "2022-06-29T22:19:12Z",
+      "sha256": "d4681a42be98ab1a85dd7ebd42eb958910cc93cb601cea67cde003d03fb16f68",
+      "status": "unreliable"
+    }
   },
   {
     "id": "shift-hiding",
@@ -494,10 +692,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2020/1378"
+        "url": "https://eprint.iacr.org/2020/1378",
+        "revision": "2020-11-10",
+        "submitted": "2020-11-10"
       }
     ],
-    "abstract": "A hash function family $\\mathcal{H}$ is correlation intractable for a $t$-input relation $\\mathcal{R}$ if, given a random function $h$ chosen from $\\mathcal{H}$, it is hard to find $x_1,\\ldots,x_t$ such that $\\mathcal{R}(x_1,\\ldots,x_t,h(x_1),\\ldots,h(x_t))$ is true. Among other applications, such hash functions are a crucial tool for instantiating the Fiat-Shamir heuristic in the plain model, including the only known NIZK for NP based on the learning with errors (LWE) problem (Peikert and Shiehian, CRYPTO 2019). We give a conceptually simple and generic construction of single-input CI hash functions from shift-hiding shiftable functions (Peikert and Shiehian, PKC 2018) satisfying an additional one-wayness property. This results in a clean abstract framework for instantiating CI, and also shows that a previously existing function family (PKC 2018) was already CI under the LWE assumption. In addition, our framework transparently generalizes to other settings, yielding new results: - We show how to instantiate certain forms of multi-input CI under the LWE assumption. Prior constructions either relied on a very strong ``brute-force-is-best'' type of hardness assumption (Holmgren and Lombardi, FOCS 2018) or were restricted to ``output-only'' relations (Zhandry, CRYPTO 2016). - We construct single-input CI hash functions from indistinguishability obfuscation (iO) and one-way permutations. Prior constructions relied essentially on variants of fully homomorphic encryption that are impossible to construct from such primitives. This result also generalizes to more expressive variants of multi-input CI under iO and additional standard assumptions."
+    "abstract": "A hash function family $\\mathcal{H}$ is correlation intractable for a $t$-input relation $\\mathcal{R}$ if, given a random function $h$ chosen from $\\mathcal{H}$, it is hard to find $x_1,\\ldots,x_t$ such that $\\mathcal{R}(x_1,\\ldots,x_t,h(x_1),\\ldots,h(x_t))$ is true. Among other applications, such hash functions are a crucial tool for instantiating the Fiat-Shamir heuristic in the plain model, including the only known NIZK for NP based on the learning with errors (LWE) problem (Peikert and Shiehian, CRYPTO 2019). We give a conceptually simple and generic construction of single-input CI hash functions from shift-hiding shiftable functions (Peikert and Shiehian, PKC 2018) satisfying an additional one-wayness property. This results in a clean abstract framework for instantiating CI, and also shows that a previously existing function family (PKC 2018) was already CI under the LWE assumption. In addition, our framework transparently generalizes to other settings, yielding new results: - We show how to instantiate certain forms of multi-input CI under the LWE assumption. Prior constructions either relied on a very strong ``brute-force-is-best'' type of hardness assumption (Holmgren and Lombardi, FOCS 2018) or were restricted to ``output-only'' relations (Zhandry, CRYPTO 2016). - We construct single-input CI hash functions from indistinguishability obfuscation (iO) and one-way permutations. Prior constructions relied essentially on variants of fully homomorphic encryption that are impossible to construct from such primitives. This result also generalizes to more expressive variants of multi-input CI under iO and additional standard assumptions.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2020/1378.pdf",
+      "checked": "2027-01-01",
+      "revision": "2020-11-10",
+      "status": "unavailable"
+    }
   },
   {
     "id": "fiat-shamir-hash",
@@ -516,10 +723,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2020/915"
+        "url": "https://eprint.iacr.org/2020/915",
+        "revision": "2021-02-24",
+        "submitted": "2020-07-23"
       }
     ],
-    "abstract": "The Fiat-Shamir transform is a general method for reducing interaction in public-coin protocols by replacing the random verifier messages with deterministic hashes of the protocol transcript. The soundness of this transformation is usually heuristic and lacks a formal security proof. Instead, to argue security, one can rely on the random oracle methodology, which informally states that whenever a random oracle soundly instantiates Fiat-Shamir, a hash function that is ``sufficiently unstructured'' (such as fixed-length SHA-2) should suffice. Finally, for some special interactive protocols, it is known how to (1) isolate a concrete security property of a hash function that suffices to instantiate Fiat-Shamir and (2) build a hash function satisfying this property under a cryptographic assumption such as Learning with Errors. In this work, we abandon this methodology and ask whether Fiat-Shamir truly requires a cryptographic hash function. Perhaps surprisingly, we show that in two of its most common applications --- building signature schemes as well as (general-purpose) non-interactive zero-knowledge arguments --- there are sound Fiat-Shamir instantiations using extremely simple and non-cryptographic hash functions such as sum-mod-p or bit decomposition. In some cases, we make idealized assumptions about the interactive protocol (i.e., we invoke the generic group model), while in others, we argue soundness in the plain model. At a high level, the security of each resulting non-interactive protocol derives from hard problems already implicit in the original interactive protocol. On the other hand, we also identify important cases in which a cryptographic hash function is provably necessary to instantiate Fiat-Shamir. We hope that this work leads to an improved understanding of the precise role of the hash function in the Fiat-Shamir transformation."
+    "abstract": "The Fiat-Shamir transform is a general method for reducing interaction in public-coin protocols by replacing the random verifier messages with deterministic hashes of the protocol transcript. The soundness of this transformation is usually heuristic and lacks a formal security proof. Instead, to argue security, one can rely on the random oracle methodology, which informally states that whenever a random oracle soundly instantiates Fiat-Shamir, a hash function that is ``sufficiently unstructured'' (such as fixed-length SHA-2) should suffice. Finally, for some special interactive protocols, it is known how to (1) isolate a concrete security property of a hash function that suffices to instantiate Fiat-Shamir and (2) build a hash function satisfying this property under a cryptographic assumption such as Learning with Errors. In this work, we abandon this methodology and ask whether Fiat-Shamir truly requires a cryptographic hash function. Perhaps surprisingly, we show that in two of its most common applications --- building signature schemes as well as (general-purpose) non-interactive zero-knowledge arguments --- there are sound Fiat-Shamir instantiations using extremely simple and non-cryptographic hash functions such as sum-mod-p or bit decomposition. In some cases, we make idealized assumptions about the interactive protocol (i.e., we invoke the generic group model), while in others, we argue soundness in the plain model. At a high level, the security of each resulting non-interactive protocol derives from hard problems already implicit in the original interactive protocol. On the other hand, we also identify important cases in which a cryptographic hash function is provably necessary to instantiate Fiat-Shamir. We hope that this work leads to an improved understanding of the precise role of the hash function in the Fiat-Shamir transformation.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2020/915.pdf",
+      "checked": "2027-01-01",
+      "revision": "2021-02-24",
+      "status": "unavailable"
+    }
   },
   {
     "id": "fiat-shamir-codes",
@@ -537,10 +753,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2021/286"
+        "url": "https://eprint.iacr.org/2021/286",
+        "revision": "2021-03-07",
+        "submitted": "2021-03-07"
       }
     ],
-    "abstract": "Shortly after the introduction of zero-knowledge proofs, Goldreich, Micali and Wigderson (CRYPTO '86) demonstrated their wide applicability by constructing zero-knowledge proofs for the NP-complete problem of graph 3-coloring. A long-standing open question has been whether parallel repetition of their protocol preserves zero knowledge. In this work, we answer this question in the negative, assuming a standard cryptographic assumption (i.e., the hardness of learning with errors (LWE)). Leveraging a connection observed by Dwork, Naor, Reingold, and Stockmeyer (FOCS '99), our negative result is obtained by making positive progress on a related fundamental problem in cryptography: securely instantiating the Fiat-Shamir heuristic for eliminating interaction in public-coin interactive protocols. A recent line of works has shown how to instantiate the heuristic securely, albeit only for a limited class of protocols. Our main result shows how to instantiate Fiat-Shamir for parallel repetitions of much more general interactive proofs. In particular, we construct hash functions that, assuming LWE, securely realize the Fiat-Shamir transform for the following rich classes of protocols: - The parallel repetition of any ``commit-and-open'' protocol (such as the GMW protocol mentioned above), when a specific (natural) commitment scheme is used. Commit-and-open protocols are a ubiquitous paradigm for constructing general purpose public-coin zero knowledge proofs. - The parallel repetition of any base protocol that (1) satisfies a stronger notion of soundness called round-by-round soundness, and (2) has an efficient procedure, using a suitable trapdoor, for recognizing ``bad verifier randomness'' that would allow the prover to cheat. Our results are obtained by establishing a new connection between the Fiat-Shamir transform and list-recoverable codes. In contrast to the usual focus in coding theory, we focus on a parameter regime in which the input lists are extremely large, but the rate can be small. We give a (probabilistic) construction based on Parvaresh-Vardy codes (FOCS '05) that suffices for our applications."
+    "abstract": "Shortly after the introduction of zero-knowledge proofs, Goldreich, Micali and Wigderson (CRYPTO '86) demonstrated their wide applicability by constructing zero-knowledge proofs for the NP-complete problem of graph 3-coloring. A long-standing open question has been whether parallel repetition of their protocol preserves zero knowledge. In this work, we answer this question in the negative, assuming a standard cryptographic assumption (i.e., the hardness of learning with errors (LWE)). Leveraging a connection observed by Dwork, Naor, Reingold, and Stockmeyer (FOCS '99), our negative result is obtained by making positive progress on a related fundamental problem in cryptography: securely instantiating the Fiat-Shamir heuristic for eliminating interaction in public-coin interactive protocols. A recent line of works has shown how to instantiate the heuristic securely, albeit only for a limited class of protocols. Our main result shows how to instantiate Fiat-Shamir for parallel repetitions of much more general interactive proofs. In particular, we construct hash functions that, assuming LWE, securely realize the Fiat-Shamir transform for the following rich classes of protocols: - The parallel repetition of any ``commit-and-open'' protocol (such as the GMW protocol mentioned above), when a specific (natural) commitment scheme is used. Commit-and-open protocols are a ubiquitous paradigm for constructing general purpose public-coin zero knowledge proofs. - The parallel repetition of any base protocol that (1) satisfies a stronger notion of soundness called round-by-round soundness, and (2) has an efficient procedure, using a suitable trapdoor, for recognizing ``bad verifier randomness'' that would allow the prover to cheat. Our results are obtained by establishing a new connection between the Fiat-Shamir transform and list-recoverable codes. In contrast to the usual focus in coding theory, we focus on a parameter regime in which the input lists are extremely large, but the rate can be small. We give a (probabilistic) construction based on Parvaresh-Vardy codes (FOCS '05) that suffices for our applications.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2021/286.pdf",
+      "checked": "2027-01-01",
+      "revision": "2021-03-07",
+      "status": "unavailable"
+    }
   },
   {
     "id": "repeated-squaring",
@@ -557,10 +782,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2020/772"
+        "url": "https://eprint.iacr.org/2020/772",
+        "revision": "2020-06-25",
+        "submitted": "2020-06-24"
       }
     ],
-    "abstract": "The Fiat-Shamir transform is a methodology for compiling a (public-coin) interactive proof system for a language $L$ into a non-interactive argument system for $L$. Proving security of the Fiat-Shamir transform in the standard model, especially in the context of succinct arguments, is largely an unsolved problem. The work of Canetti et al. (STOC 2019) proved the security of the Fiat-Shamir transform applied to the Goldwasser-Kalai-Rothblum (STOC 2008) succinct interactive proof system under a very strong ``optimal learning with errors'' assumption. Achieving a similar result under standard assumptions remains an important open question. In this work, we consider the problem of compiling a different succinct interactive proof system: Pietrzak's proof system (ITCS 2019) for the iterated squaring problem. We construct a hash function family (with evaluation time roughly $2^{\\lambda^{\\epsilon}}$) that guarantees the soundness of Fiat-Shamir for this protocol assuming the sub-exponential ($2^{-n^{1-\\epsilon}}$)-hardness of the $n$-dimensional learning with errors problem. (The latter follows from the worst-case $2^{n^{1-\\epsilon}}$ hardness of lattice problems.) More generally, we extend the ``bad-challenge function'' methodology of Canetti et al. for proving the soundness of Fiat-Shamir to a class of protocols whose bad-challenge functions are not efficiently computable. As a corollary (following Choudhuri et al., ePrint 2019 and Ephraim et al., EUROCRYPT 2020), we construct hard-on-average problems in the complexity class $\\mathbf{CLS}\\subset \\mathbf{PPAD}$ under the $2^{\\lambda^\\epsilon}$-hardness of the repeated squaring problem and the $2^{-n^{1-\\epsilon}}$-hardness of the learning with errors problem. Under the additional assumption that the repeated squaring problem is ``inherently sequential'', we also obtain a Verifiable Delay Function (Boneh et al., EUROCRYPT 2018) in the standard model. Finally, we give additional PPAD-hardness and VDF instantiations demonstrating a broader tradeoff between the strength of the repeated squaring assumption and the strength of the lattice assumption."
+    "abstract": "The Fiat-Shamir transform is a methodology for compiling a (public-coin) interactive proof system for a language $L$ into a non-interactive argument system for $L$. Proving security of the Fiat-Shamir transform in the standard model, especially in the context of succinct arguments, is largely an unsolved problem. The work of Canetti et al. (STOC 2019) proved the security of the Fiat-Shamir transform applied to the Goldwasser-Kalai-Rothblum (STOC 2008) succinct interactive proof system under a very strong ``optimal learning with errors'' assumption. Achieving a similar result under standard assumptions remains an important open question. In this work, we consider the problem of compiling a different succinct interactive proof system: Pietrzak's proof system (ITCS 2019) for the iterated squaring problem. We construct a hash function family (with evaluation time roughly $2^{\\lambda^{\\epsilon}}$) that guarantees the soundness of Fiat-Shamir for this protocol assuming the sub-exponential ($2^{-n^{1-\\epsilon}}$)-hardness of the $n$-dimensional learning with errors problem. (The latter follows from the worst-case $2^{n^{1-\\epsilon}}$ hardness of lattice problems.) More generally, we extend the ``bad-challenge function'' methodology of Canetti et al. for proving the soundness of Fiat-Shamir to a class of protocols whose bad-challenge functions are not efficiently computable. As a corollary (following Choudhuri et al., ePrint 2019 and Ephraim et al., EUROCRYPT 2020), we construct hard-on-average problems in the complexity class $\\mathbf{CLS}\\subset \\mathbf{PPAD}$ under the $2^{\\lambda^\\epsilon}$-hardness of the repeated squaring problem and the $2^{-n^{1-\\epsilon}}$-hardness of the learning with errors problem. Under the additional assumption that the repeated squaring problem is ``inherently sequential'', we also obtain a Verifiable Delay Function (Boneh et al., EUROCRYPT 2018) in the standard model. Finally, we give additional PPAD-hardness and VDF instantiations demonstrating a broader tradeoff between the strength of the repeated squaring assumption and the strength of the lattice assumption.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2020/772.pdf",
+      "checked": "2027-01-01",
+      "revision": "2020-06-25",
+      "status": "unavailable"
+    }
   },
   {
     "id": "zapr",
@@ -578,10 +812,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2020/256"
+        "url": "https://eprint.iacr.org/2020/256",
+        "revision": "2020-02-25",
+        "submitted": "2020-02-25"
       }
     ],
-    "abstract": "Dwork and Naor (FOCS '00) defined ZAPs as 2-message witness-indistinguishable proofs that are public-coin. We relax this to ``ZAPs with private randomness'' (ZAPRs), where the verifier can use private coins to sample the first message (independently of the statement being proved), but the proof must remain publicly verifiable given only the protocol transcript. In particular, ZAPRs are reusable, meaning that the first message can be reused for multiple proofs without compromising security. Known constructions of ZAPs from trapdoor permutations or bilinear maps are only computationally WI (and statistically sound). Two recent results of Badrinarayanan-Fernando-Jain-Khurana-Sahai and Goyal-Jain-Jin-Malavolta [EUROCRYPT '20] construct the first statistical ZAP arguments, which are statistically WI (and computationally sound), from the quasi-polynomial LWE assumption. Here, we construct statistical ZAPR arguments from the quasi-polynomial decision-linear (DLIN) assumption on groups with a bilinear map. Our construction relies on a combination of several tools, including the Groth-Ostrovsky-Sahai NIZK and NIWI [EUROCRYPT '06, CRYPTO '06, JACM '12], ``sometimes-binding statistically hiding commitments'' [Kalai-Khurana-Sahai, EUROCRYPT '18] and the ``MPC-in-the-head'' technique [Ishai-Kushilevitz-Ostrovsky-Sahai, STOC '07]."
+    "abstract": "Dwork and Naor (FOCS '00) defined ZAPs as 2-message witness-indistinguishable proofs that are public-coin. We relax this to ``ZAPs with private randomness'' (ZAPRs), where the verifier can use private coins to sample the first message (independently of the statement being proved), but the proof must remain publicly verifiable given only the protocol transcript. In particular, ZAPRs are reusable, meaning that the first message can be reused for multiple proofs without compromising security. Known constructions of ZAPs from trapdoor permutations or bilinear maps are only computationally WI (and statistically sound). Two recent results of Badrinarayanan-Fernando-Jain-Khurana-Sahai and Goyal-Jain-Jin-Malavolta [EUROCRYPT '20] construct the first statistical ZAP arguments, which are statistically WI (and computationally sound), from the quasi-polynomial LWE assumption. Here, we construct statistical ZAPR arguments from the quasi-polynomial decision-linear (DLIN) assumption on groups with a bilinear map. Our construction relies on a combination of several tools, including the Groth-Ostrovsky-Sahai NIZK and NIWI [EUROCRYPT '06, CRYPTO '06, JACM '12], ``sometimes-binding statistically hiding commitments'' [Kalai-Khurana-Sahai, EUROCRYPT '18] and the ``MPC-in-the-head'' technique [Ishai-Kushilevitz-Ostrovsky-Sahai, STOC '07].",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2020/256.pdf",
+      "checked": "2027-01-01",
+      "revision": "2020-02-25",
+      "status": "unavailable"
+    }
   },
   {
     "id": "middle-product-lwe",
@@ -599,10 +842,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2019/1067"
+        "url": "https://eprint.iacr.org/2019/1067",
+        "revision": "2019-09-23",
+        "submitted": "2019-09-23"
       }
     ],
-    "abstract": "Middle-product learning with errors (MP-LWE) was recently introduced by Rosca, Sakzad, Steinfeld and Stehlé (CRYPTO 2017) as a way to combine the efficiency of Ring-LWE with the more robust security guarantees of plain LWE. While Ring-LWE is at the heart of efficient lattice-based cryptosystems, it involves the choice of an underlying ring which is essentially arbitrary. In other words, the effect of this choice on the security of Ring-LWE is poorly understood. On the other hand, Rosca et al. showed that a new LWE variant, called MP-LWE, is as secure as Polynomial-LWE (another variant of Ring-LWE) over any of a broad class of number fields. They also demonstrated the usefulness of MP-LWE by constructing an MP-LWE based public-key encryption scheme whose efficiency is comparable to Ring-LWE based public-key encryption. In this work, we take this line of research further by showing how to construct Identity-Based Encryption (IBE) schemes that are secure under a variant of the MP-LWE assumption. Our IBE schemes match the efficiency of Ring-LWE based IBE, including a scheme in the random oracle model with keys and ciphertexts of size $\\tilde{O}(n)$ (for $n$-bit identities). We construct our IBE scheme following the lattice trapdoors paradigm of [Gentry, Peikert, and Vaikuntanathan, STOC'08]; our main technical contributions are introducing a new leftover hash lemma and instantiating a new variant of lattice trapdoors compatible with MP-LWE. This work demonstrates that the efficiency/security tradeoff gains of MP-LWE can be extended beyond public-key encryption to more complex lattice-based primitives."
+    "abstract": "Middle-product learning with errors (MP-LWE) was recently introduced by Rosca, Sakzad, Steinfeld and Stehlé (CRYPTO 2017) as a way to combine the efficiency of Ring-LWE with the more robust security guarantees of plain LWE. While Ring-LWE is at the heart of efficient lattice-based cryptosystems, it involves the choice of an underlying ring which is essentially arbitrary. In other words, the effect of this choice on the security of Ring-LWE is poorly understood. On the other hand, Rosca et al. showed that a new LWE variant, called MP-LWE, is as secure as Polynomial-LWE (another variant of Ring-LWE) over any of a broad class of number fields. They also demonstrated the usefulness of MP-LWE by constructing an MP-LWE based public-key encryption scheme whose efficiency is comparable to Ring-LWE based public-key encryption. In this work, we take this line of research further by showing how to construct Identity-Based Encryption (IBE) schemes that are secure under a variant of the MP-LWE assumption. Our IBE schemes match the efficiency of Ring-LWE based IBE, including a scheme in the random oracle model with keys and ciphertexts of size $\\tilde{O}(n)$ (for $n$-bit identities). We construct our IBE scheme following the lattice trapdoors paradigm of [Gentry, Peikert, and Vaikuntanathan, STOC'08]; our main technical contributions are introducing a new leftover hash lemma and instantiating a new variant of lattice trapdoors compatible with MP-LWE. This work demonstrates that the efficiency/security tradeoff gains of MP-LWE can be extended beyond public-key encryption to more complex lattice-based primitives.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2019/1067.pdf",
+      "checked": "2027-01-01",
+      "revision": "2019-09-23",
+      "status": "unavailable"
+    }
   },
   {
     "id": "designated-verifier-nizks",
@@ -622,10 +874,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2019/242"
+        "url": "https://eprint.iacr.org/2019/242",
+        "revision": "2019-02-28",
+        "submitted": "2019-02-28"
       }
     ],
-    "abstract": "Non-interactive zero-knowledge arguments (NIZKs) for NP are an important cryptographic primitive, but we currently only have instantiations under a few specific assumptions. Notably, we are missing constructions from the learning with errors (LWE) assumption, the Diffie-Hellman (CDH/DDH) assumption, and the learning parity with noise (LPN) assumption. In this paper, we study a relaxation of NIZKs to the designated-verifier setting (DV-NIZK), where a trusted setup generates a common reference string together with a secret key for the verifier. We want reusable schemes, which allow the verifier to reuse the secret key to verify many different proofs, and soundness should hold even if the malicious prover learns whether various proofs are accepted or rejected. Such reusable DV-NIZKs were recently constructed under the CDH assumption, but it was open whether they can also be constructed under LWE or LPN. We also consider an extension of reusable DV-NIZKs to the malicious designated-verifier setting (MDV-NIZK). In this setting, the only trusted setup consists of a common random string. However, there is also an additional untrusted setup in which the verifier chooses a public/secret key needed to generate/verify proofs, respectively. We require that zero-knowledge holds even if the public key is chosen maliciously by the verifier. Such reusable MDV-NIZKs were recently constructed under the ``one-more CDH'' assumption, but constructions under CDH/LWE/LPN remained open. In this work, we give new constructions of (reusable) DV-NIZKs and MDV-NIZKs using generic primitives that can be instantiated under CDH, LWE, or LPN."
+    "abstract": "Non-interactive zero-knowledge arguments (NIZKs) for NP are an important cryptographic primitive, but we currently only have instantiations under a few specific assumptions. Notably, we are missing constructions from the learning with errors (LWE) assumption, the Diffie-Hellman (CDH/DDH) assumption, and the learning parity with noise (LPN) assumption. In this paper, we study a relaxation of NIZKs to the designated-verifier setting (DV-NIZK), where a trusted setup generates a common reference string together with a secret key for the verifier. We want reusable schemes, which allow the verifier to reuse the secret key to verify many different proofs, and soundness should hold even if the malicious prover learns whether various proofs are accepted or rejected. Such reusable DV-NIZKs were recently constructed under the CDH assumption, but it was open whether they can also be constructed under LWE or LPN. We also consider an extension of reusable DV-NIZKs to the malicious designated-verifier setting (MDV-NIZK). In this setting, the only trusted setup consists of a common random string. However, there is also an additional untrusted setup in which the verifier chooses a public/secret key needed to generate/verify proofs, respectively. We require that zero-knowledge holds even if the public key is chosen maliciously by the verifier. Such reusable MDV-NIZKs were recently constructed under the ``one-more CDH'' assumption, but constructions under CDH/LWE/LPN remained open. In this work, we give new constructions of (reusable) DV-NIZKs and MDV-NIZKs using generic primitives that can be instantiated under CDH, LWE, or LPN.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2019/242.pdf",
+      "checked": "2027-01-01",
+      "revision": "2019-02-28",
+      "status": "unavailable"
+    }
   },
   {
     "id": "fiat-shamir-practice-theory",
@@ -647,11 +908,15 @@
     "links": [
       {
         "label": "Part I: Fiat-Shamir from Simpler Assumptions",
-        "url": "https://eprint.iacr.org/2018/1004"
+        "url": "https://eprint.iacr.org/2018/1004",
+        "revision": "2018-10-22",
+        "submitted": "2018-10-22"
       },
       {
         "label": "Part II: NIZK and Correlation Intractability from Circular-Secure FHE",
-        "url": "https://eprint.iacr.org/2018/1248"
+        "url": "https://eprint.iacr.org/2018/1248",
+        "revision": "2019-01-03",
+        "submitted": "2019-01-03"
       },
       {
         "label": "Conference proceedings",
@@ -674,10 +939,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2018/759"
+        "url": "https://eprint.iacr.org/2018/759",
+        "revision": "2018-08-20",
+        "submitted": "2018-08-20"
       }
     ],
-    "abstract": "We study a simulation paradigm, referred to as local simulation, in garbling schemes. This paradigm captures simulation proof strategies in which the simulator consists of many local simulators that generate different blocks of the garbled circuit. A useful property of such a simulation strategy is that only a few of these local simulators depend on the input, whereas the rest of the local simulators only depend on the circuit. We formalize this notion by defining locally simulatable garbling schemes. By suitably realizing this notion, we give a new construction of succinct garbling schemes for Turing machines assuming the polynomial hardness of compact functional encryption and standard assumptions (such as either CDH or LWE). Prior constructions of succinct garbling schemes either assumed sub-exponential hardness of compact functional encryption or were designed only for small-space Turing machines. We also show that a variant of locally simulatable garbling schemes can be used to generically obtain adaptively secure garbling schemes for circuits. All prior constructions of adaptively secure garbling that use somewhere equivocal encryption can be seen as instantiations of our construction."
+    "abstract": "We study a simulation paradigm, referred to as local simulation, in garbling schemes. This paradigm captures simulation proof strategies in which the simulator consists of many local simulators that generate different blocks of the garbled circuit. A useful property of such a simulation strategy is that only a few of these local simulators depend on the input, whereas the rest of the local simulators only depend on the circuit. We formalize this notion by defining locally simulatable garbling schemes. By suitably realizing this notion, we give a new construction of succinct garbling schemes for Turing machines assuming the polynomial hardness of compact functional encryption and standard assumptions (such as either CDH or LWE). Prior constructions of succinct garbling schemes either assumed sub-exponential hardness of compact functional encryption or were designed only for small-space Turing machines. We also show that a variant of locally simulatable garbling schemes can be used to generically obtain adaptively secure garbling schemes for circuits. All prior constructions of adaptively secure garbling that use somewhere equivocal encryption can be seen as instantiations of our construction.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2018/759.pdf",
+      "checked": "2027-01-01",
+      "revision": "2018-08-20",
+      "status": "unavailable"
+    }
   },
   {
     "id": "strong-owf-hashing",
@@ -694,10 +968,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2018/385"
+        "url": "https://eprint.iacr.org/2018/385",
+        "revision": "2018-08-06",
+        "submitted": "2018-04-30"
       }
     ],
-    "abstract": "Constructing collision-resistant hash families (CRHFs) from one-way functions is a long-standing open problem and source of frustration in theoretical cryptography. In fact, there are strong negative results: black-box separations from one-way functions that are $2^{-(1-o(1))n}$-secure against polynomial time adversaries (Simon, EUROCRYPT '98) and even from indistinguishability obfuscation (Asharov and Segev, FOCS '15). In this work, we formulate a mild strengthening of exponentially secure one-way functions, and we construct CRHFs from such functions. Specifically, our security notion requires that every polynomial time algorithm has at most $2^{-n - \\omega(\\log(n))}$ probability of inverting two independent challenges. More generally, we consider the problem of simultaneously inverting $k$ functions $f_1,\\ldots, f_k$, which we say constitute a ``one-way product function'' (OWPF). We show that sufficiently hard OWPFs yield hash families that are multi-input correlation intractable (Canetti, Goldreich, and Halevi, STOC '98) with respect to all sparse (bounded arity) output relations. Additionally assuming indistinguishability obfuscation, we construct hash families that achieve a broader notion of correlation intractability, extending the recent work of Kalai, Rothblum, and Rothblum (CRYPTO '17). In particular, these families are sufficient to instantiate the Fiat-Shamir heuristic in the plain model for a natural class of interactive proofs. An interesting consequence of our results is a potential new avenue for bypassing black-box separations. In particular, proving (with necessarily non-black-box techniques) that parallel repetition amplifies the hardness of specific one-way functions -- for example, all one-way permutations -- suffices to directly bypass Simon's impossibility result."
+    "abstract": "Constructing collision-resistant hash families (CRHFs) from one-way functions is a long-standing open problem and source of frustration in theoretical cryptography. In fact, there are strong negative results: black-box separations from one-way functions that are $2^{-(1-o(1))n}$-secure against polynomial time adversaries (Simon, EUROCRYPT '98) and even from indistinguishability obfuscation (Asharov and Segev, FOCS '15). In this work, we formulate a mild strengthening of exponentially secure one-way functions, and we construct CRHFs from such functions. Specifically, our security notion requires that every polynomial time algorithm has at most $2^{-n - \\omega(\\log(n))}$ probability of inverting two independent challenges. More generally, we consider the problem of simultaneously inverting $k$ functions $f_1,\\ldots, f_k$, which we say constitute a ``one-way product function'' (OWPF). We show that sufficiently hard OWPFs yield hash families that are multi-input correlation intractable (Canetti, Goldreich, and Halevi, STOC '98) with respect to all sparse (bounded arity) output relations. Additionally assuming indistinguishability obfuscation, we construct hash families that achieve a broader notion of correlation intractability, extending the recent work of Kalai, Rothblum, and Rothblum (CRYPTO '17). In particular, these families are sufficient to instantiate the Fiat-Shamir heuristic in the plain model for a natural class of interactive proofs. An interesting consequence of our results is a potential new avenue for bypassing black-box separations. In particular, proving (with necessarily non-black-box techniques) that parallel repetition amplifies the hardness of specific one-way functions -- for example, all one-way permutations -- suffices to directly bypass Simon's impossibility result.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2018/385.pdf",
+      "checked": "2027-01-01",
+      "revision": "2018-08-06",
+      "status": "unavailable"
+    }
   },
   {
     "id": "anonymous-ibe",
@@ -716,10 +999,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2017/967"
+        "url": "https://eprint.iacr.org/2017/967",
+        "revision": "2017-10-03",
+        "submitted": "2017-10-03"
       }
     ],
-    "abstract": "In anonymous identity-based encryption (IBE), ciphertexts not only hide their corresponding messages, but also their target identity. We construct an anonymous IBE scheme based on the Computational Diffie-Hellman (CDH) assumption in general groups (and thus, as a special case, based on the hardness of factoring Blum integers). Our approach extends and refines the recent tree-based approach of Cho et al. (CRYPTO '17) and Döttling and Garg (CRYPTO '17). Whereas the tools underlying their approach do not seem to provide any form of anonymity, we introduce two new building blocks which we utilize for achieving anonymity: blind garbled circuits (which we construct based on any one-way function), and blind batch encryption (which we construct based on CDH). We then further demonstrate the applicability of our newly-developed tools by showing that batch encryption implies a public-key encryption scheme that is both resilient to leakage of a $(1-o(1))$-fraction of its secret key, and KDM secure (or circular secure) with respect to all linear functions of its secret key (which, in turn, is known to imply KDM security for bounded-size circuits). These yield the first high-rate leakage-resilient encryption scheme and the first KDM-secure encryption scheme based on the CDH or Factoring assumptions. Finally, relying on our techniques we also construct a batch encryption scheme based on the hardness of the Learning Parity with Noise (LPN) problem, albeit with very small noise rate $\\Omega(\\log^2(n)/n)$. Although this batch encryption scheme is not blind, we show that it still implies standard (i.e., non-anonymous) IBE, leakage resilience and KDM security. IBE and high-rate leakage resilience were not previously known from LPN, even with extremely low noise."
+    "abstract": "In anonymous identity-based encryption (IBE), ciphertexts not only hide their corresponding messages, but also their target identity. We construct an anonymous IBE scheme based on the Computational Diffie-Hellman (CDH) assumption in general groups (and thus, as a special case, based on the hardness of factoring Blum integers). Our approach extends and refines the recent tree-based approach of Cho et al. (CRYPTO '17) and Döttling and Garg (CRYPTO '17). Whereas the tools underlying their approach do not seem to provide any form of anonymity, we introduce two new building blocks which we utilize for achieving anonymity: blind garbled circuits (which we construct based on any one-way function), and blind batch encryption (which we construct based on CDH). We then further demonstrate the applicability of our newly-developed tools by showing that batch encryption implies a public-key encryption scheme that is both resilient to leakage of a $(1-o(1))$-fraction of its secret key, and KDM secure (or circular secure) with respect to all linear functions of its secret key (which, in turn, is known to imply KDM security for bounded-size circuits). These yield the first high-rate leakage-resilient encryption scheme and the first KDM-secure encryption scheme based on the CDH or Factoring assumptions. Finally, relying on our techniques we also construct a batch encryption scheme based on the hardness of the Learning Parity with Noise (LPN) problem, albeit with very small noise rate $\\Omega(\\log^2(n)/n)$. Although this batch encryption scheme is not blind, we show that it still implies standard (i.e., non-anonymous) IBE, leakage resilience and KDM security. IBE and high-rate leakage resilience were not previously known from LPN, even with extremely low noise.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2017/967.pdf",
+      "checked": "2027-01-01",
+      "revision": "2017-10-03",
+      "status": "unavailable"
+    }
   },
   {
     "id": "prg-locality",
@@ -736,10 +1028,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2017/301"
+        "url": "https://eprint.iacr.org/2017/301",
+        "revision": "2017-10-08",
+        "submitted": "2017-04-09"
       }
     ],
-    "abstract": "Lin and Tessaro (ePrint 2017) recently proposed indistinguishability obfuscation (IO) and functional encryption (FE) candidates and proved their security based on two assumptions: a standard assumption on bilinear maps and a non-standard assumption on ``Goldreich-like'' pseudorandom generators. In a nutshell, their second assumption requires the existence of pseudorandom generators $G:[q]^n \\rightarrow \\{0,1\\}^m$ for some $\\mathsf{poly}(n)$-size alphabet $q$, each of whose output bits depend on at most two input alphabet symbols, and which achieve sufficiently large stretch. We show polynomial-time attacks against such generators, invalidating the security of the IO and FE candidates. Our attack uses tools from the literature on two-source extractors (Chor and Goldreich, SICOMP 1988) and efficient refutation of random $\\mathsf{2}$-$\\mathsf{XOR}$ instances (Charikar and Wirth, FOCS 2004)."
+    "abstract": "Lin and Tessaro (ePrint 2017) recently proposed indistinguishability obfuscation (IO) and functional encryption (FE) candidates and proved their security based on two assumptions: a standard assumption on bilinear maps and a non-standard assumption on ``Goldreich-like'' pseudorandom generators. In a nutshell, their second assumption requires the existence of pseudorandom generators $G:[q]^n \\rightarrow \\{0,1\\}^m$ for some $\\mathsf{poly}(n)$-size alphabet $q$, each of whose output bits depend on at most two input alphabet symbols, and which achieve sufficiently large stretch. We show polynomial-time attacks against such generators, invalidating the security of the IO and FE candidates. Our attack uses tools from the literature on two-source extractors (Chor and Goldreich, SICOMP 1988) and efficient refutation of random $\\mathsf{2}$-$\\mathsf{XOR}$ instances (Charikar and Wirth, FOCS 2004).",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2017/301.pdf",
+      "checked": "2027-01-01",
+      "revision": "2017-10-08",
+      "status": "unavailable"
+    }
   },
   {
     "id": "nullstellensatz",
@@ -753,10 +1054,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2026/1114"
+        "url": "https://eprint.iacr.org/2026/1114",
+        "revision": "2026-06-02",
+        "submitted": "2026-05-31"
       }
     ],
-    "abstract": "We give several examples of families of polynomials $p_1, ... , p_t \\in \\mathbb R[x_1, ... , x_n]/\\langle x_i^d - 1\\rangle_i$ on which the Low-Norm Nullstellensatz Hypothesis of [Devadas-Hopkins-Kalai-Kothari-Lombardi-Mathialagan, STOC 2026] fails to hold. That is, we prove the existence of polynomials $f \\in \\langle p_1, ... , p_t\\rangle$ with coefficient $L^1$ norm $||f||_1 = 1$ but such that every decomposition $f = \\sum_i p_i \\cdot q_i$ has cost $\\sum_i ||q_i||_1 = 2^{\\Omega(n)}$. Our examples include one with $d=2$, the regime originally studied by [Devadas et al.], as well as generalizations that would also have sufficed for their purposes. Our counterexamples highlight an important class of polynomials for (potentially) falsifying the LNNH: for prime $d$, functions $f(x) = f_C(x)=\\frac 1 {|C|}\\sum_{c\\in C} x^c$ that are indicator functions for the input $x \\in \\mu_d^n\\simeq \\mathbb Z_d^n$ belonging to a linear subspace $C^\\bot \\subset \\mathbb Z_d^n$, or more generally a coset $C^\\bot + \\sigma$."
+    "abstract": "We give several examples of families of polynomials $p_1, ... , p_t \\in \\mathbb R[x_1, ... , x_n]/\\langle x_i^d - 1\\rangle_i$ on which the Low-Norm Nullstellensatz Hypothesis of [Devadas-Hopkins-Kalai-Kothari-Lombardi-Mathialagan, STOC 2026] fails to hold. That is, we prove the existence of polynomials $f \\in \\langle p_1, ... , p_t\\rangle$ with coefficient $L^1$ norm $||f||_1 = 1$ but such that every decomposition $f = \\sum_i p_i \\cdot q_i$ has cost $\\sum_i ||q_i||_1 = 2^{\\Omega(n)}$. Our examples include one with $d=2$, the regime originally studied by [Devadas et al.], as well as generalizations that would also have sufficed for their purposes. Our counterexamples highlight an important class of polynomials for (potentially) falsifying the LNNH: for prime $d$, functions $f(x) = f_C(x)=\\frac 1 {|C|}\\sum_{c\\in C} x^c$ that are indicator functions for the input $x \\in \\mu_d^n\\simeq \\mathbb Z_d^n$ belonging to a linear subspace $C^\\bot \\subset \\mathbb Z_d^n$, or more generally a coset $C^\\bot + \\sigma$.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2026/1114.pdf",
+      "checked": "2027-01-01",
+      "revision": "2026-06-02",
+      "status": "unavailable"
+    }
   },
   {
     "id": "publicly-verifiable-wi",
@@ -772,10 +1082,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2019/808"
+        "url": "https://eprint.iacr.org/2019/808",
+        "revision": "2019-07-14",
+        "submitted": "2019-07-14"
       }
     ],
-    "abstract": "We construct a 2-message publicly verifiable witness indistinguishable argument system for NP assuming that the Learning with Errors (LWE) problem is subexponentially hard. Moreover, the protocol is ``delayed input''; that is, the verifier message in this protocol does not depend on the instance. This means that a single verifier message can be reused many times. We construct two variants of this argument system: one variant is adaptively sound, while the other is public-coin (but only non-adaptively sound). We obtain our result via a generic transformation showing that the correlation intractable hash families constructed by Canetti et al. (STOC 2019) and Peikert and Shiehian (CRYPTO 2019) suffice to construct such 2-message WI arguments when combined with an appropriately chosen ``trapdoor Sigma-protocol.'' Our construction can be seen as an adaptation of the Dwork-Naor ``reverse randomization'' paradigm (FOCS '00) for constructing ZAPs to the setting of computational soundness rather than statistical soundness. Our adaptation of the Dwork-Naor transformation crucially relies on complexity leveraging to prove that soundness is preserved."
+    "abstract": "We construct a 2-message publicly verifiable witness indistinguishable argument system for NP assuming that the Learning with Errors (LWE) problem is subexponentially hard. Moreover, the protocol is ``delayed input''; that is, the verifier message in this protocol does not depend on the instance. This means that a single verifier message can be reused many times. We construct two variants of this argument system: one variant is adaptively sound, while the other is public-coin (but only non-adaptively sound). We obtain our result via a generic transformation showing that the correlation intractable hash families constructed by Canetti et al. (STOC 2019) and Peikert and Shiehian (CRYPTO 2019) suffice to construct such 2-message WI arguments when combined with an appropriately chosen ``trapdoor Sigma-protocol.'' Our construction can be seen as an adaptation of the Dwork-Naor ``reverse randomization'' paradigm (FOCS '00) for constructing ZAPs to the setting of computational soundness rather than statistical soundness. Our adaptation of the Dwork-Naor transformation crucially relies on complexity leveraging to prove that soundness is preserved.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2019/808.pdf",
+      "checked": "2027-01-01",
+      "revision": "2019-07-14",
+      "status": "unavailable"
+    }
   },
   {
     "id": "key-agreement-commitments",
@@ -790,10 +1109,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2019/279"
+        "url": "https://eprint.iacr.org/2019/279",
+        "revision": "2019-03-12",
+        "submitted": "2019-03-12"
       }
     ],
-    "abstract": "We observe that any key agreement protocol satisfying perfect completeness, regardless of its round complexity, can be used to construct a non-interactive commitment scheme. This observation simplifies the cryptographic assumptions required for some protocols that utilize non-interactive commitments and removes the need for ad-hoc constructions of non-interactive commitments from specific assumptions such as Learning with Errors."
+    "abstract": "We observe that any key agreement protocol satisfying perfect completeness, regardless of its round complexity, can be used to construct a non-interactive commitment scheme. This observation simplifies the cryptographic assumptions required for some protocols that utilize non-interactive commitments and removes the need for ad-hoc constructions of non-interactive commitments from specific assumptions such as Learning with Errors.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2019/279.pdf",
+      "checked": "2027-01-01",
+      "revision": "2019-03-12",
+      "status": "unavailable"
+    }
   },
   {
     "id": "goldreich-prg",
@@ -808,10 +1136,19 @@
     "links": [
       {
         "label": "ePrint",
-        "url": "https://eprint.iacr.org/2017/277"
+        "url": "https://eprint.iacr.org/2017/277",
+        "revision": "2017-03-27",
+        "submitted": "2017-03-27"
       }
     ],
-    "abstract": "In the study of cryptography in $\\text{NC}^0$, it was previously known that Goldreich's candidate pseudorandom generator (PRG) is insecure when instantiated with a predicate $P$ in $4$ or fewer variables, if one wants to achieve polynomial stretch (that is, stretching $n$ bits to $n^{1+\\epsilon}$ bits for some constant $\\epsilon>0$). The current standard candidate predicate for this setting is the ``tri-sum-and'' predicate $\\text{TSA}(x) = \\text{XOR}_3 \\oplus \\text{AND}_2(x) = x_1\\oplus x_2\\oplus x_3\\oplus x_4x_5$, yielding a candidate PRG of locality $5$. Moreover, Goldreich's PRG, when instantiated with TSA as the predicate, is known to be secure against several families of attacks, including $\\mathbb F_2$-linear attacks and attacks using SDP hierarchies such as the Lasserre/Parrilo sum-of-squares hierarchy. However, it was previously unknown if $\\text{TSA}$ is an ``optimal'' predicate according to other complexity measures: in particular, decision tree (DT-)complexity (i.e., the smallest depth of a binary decision tree computing $P$) and $\\mathbb Q$-degree (i.e., the degree of $P$ as a polynomial over $\\mathbb Q$), which are important measures of complexity in cryptographic applications such as the construction of an indistinguishability obfuscation scheme. In this work, we ask: Can Goldreich's PRG be instantiated with a predicate with DT-complexity or $\\mathbb Q$-degree less than $5$? We show that this is indeed possible: we give a candidate predicate for Goldreich's PRG with DT-complexity $4$ and $\\mathbb Q$-degree $3$; in particular, this candidate PRG therefore has the property that every output bit is a degree 3 polynomial in its input. Moreover, Goldreich's PRG instantiated with our predicate has security properties similar to what is known for $\\text{TSA}$, namely security against $\\mathbb F_2$-linear attacks and security against attacks from SDP hierarchies such as the Lasserre/Parrilo sum-of-squares hierarchy. We also show that all predicates with either DT-complexity less than $4$ or $\\mathbb Q$-degree less than $3$ yield insecure PRGs, so our candidate predicate simultaneously achieves the best possible locality, DT-complexity, $\\mathbb Q$-degree, and $\\mathbb F_2$-degree according to all known attacks."
+    "abstract": "In the study of cryptography in $\\text{NC}^0$, it was previously known that Goldreich's candidate pseudorandom generator (PRG) is insecure when instantiated with a predicate $P$ in $4$ or fewer variables, if one wants to achieve polynomial stretch (that is, stretching $n$ bits to $n^{1+\\epsilon}$ bits for some constant $\\epsilon>0$). The current standard candidate predicate for this setting is the ``tri-sum-and'' predicate $\\text{TSA}(x) = \\text{XOR}_3 \\oplus \\text{AND}_2(x) = x_1\\oplus x_2\\oplus x_3\\oplus x_4x_5$, yielding a candidate PRG of locality $5$. Moreover, Goldreich's PRG, when instantiated with TSA as the predicate, is known to be secure against several families of attacks, including $\\mathbb F_2$-linear attacks and attacks using SDP hierarchies such as the Lasserre/Parrilo sum-of-squares hierarchy. However, it was previously unknown if $\\text{TSA}$ is an ``optimal'' predicate according to other complexity measures: in particular, decision tree (DT-)complexity (i.e., the smallest depth of a binary decision tree computing $P$) and $\\mathbb Q$-degree (i.e., the degree of $P$ as a polynomial over $\\mathbb Q$), which are important measures of complexity in cryptographic applications such as the construction of an indistinguishability obfuscation scheme. In this work, we ask: Can Goldreich's PRG be instantiated with a predicate with DT-complexity or $\\mathbb Q$-degree less than $5$? We show that this is indeed possible: we give a candidate predicate for Goldreich's PRG with DT-complexity $4$ and $\\mathbb Q$-degree $3$; in particular, this candidate PRG therefore has the property that every output bit is a degree 3 polynomial in its input. Moreover, Goldreich's PRG instantiated with our predicate has security properties similar to what is known for $\\text{TSA}$, namely security against $\\mathbb F_2$-linear attacks and security against attacks from SDP hierarchies such as the Lasserre/Parrilo sum-of-squares hierarchy. We also show that all predicates with either DT-complexity less than $4$ or $\\mathbb Q$-degree less than $3$ yield insecure PRGs, so our candidate predicate simultaneously achieves the best possible locality, DT-complexity, $\\mathbb Q$-degree, and $\\mathbb F_2$-degree according to all known attacks.",
+    "abstract_origin": "metadata",
+    "abstract_pdf": {
+      "url": "https://eprint.iacr.org/2017/277.pdf",
+      "checked": "2027-01-01",
+      "revision": "2017-03-27",
+      "status": "unavailable"
+    }
   },
   {
     "id": "phd-thesis",
