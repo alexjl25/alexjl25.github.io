@@ -37,7 +37,7 @@ class PublicationSyncTests(unittest.TestCase):
             <meta name="citation_author" content="Lombardi, Alex"><h5>Abstract</h5>
             <p>Text <em>emphasized</em> and $x$.</p><p>Other text</p>''', urls[0])
         self.assertEqual(r['authors'], ['Alex Lombardi'])
-        self.assertEqual(r['abstract'], 'Text emphasized and $x$.')
+        self.assertEqual(r['abstract'], 'Text *emphasized* and $x$.')
 
     def test_merge_and_render(self):
         result, changes = preprints.merge_preprints([self.paper], [self.record])
@@ -55,6 +55,39 @@ class PublicationSyncTests(unittest.TestCase):
         self.assertIn('A &amp; B &lt; C', html)
         p['arxiv_categories'] = ['cs.CR']
         self.assertIn('https://eprint.iacr.org/2026/123.pdf', sitegen.render_paper(p, {}, 'Alex Lombardi'))
+
+    def test_math_and_prose_formatting(self):
+        text = r'**A strong $x_i^2$ result** and \emph{emphasis}. \(\alpha\) and \[\frac{1}{2}\] and $$\sum_{i=1}^n i$$.' + '\n\n' + '<script>bad()</script> [Safe](https://example.org/)'
+        html = sitegen.render_abstract(text)
+        self.assertIn('<strong>A strong <span', html)
+        self.assertIn('data-tex="x_i^2"', html)
+        self.assertIn('<em>emphasis</em>', html)
+        self.assertEqual(html.count('data-display="true"'), 2)
+        self.assertEqual(html.count('data-display="false"'), 2)
+        self.assertEqual(html.count('<p>'), 2)
+        self.assertIn('&lt;script&gt;bad()&lt;/script&gt;', html)
+        self.assertNotIn('<script>', html)
+        self.assertIn('<a href="https://example.org/">Safe</a>', html)
+        self.assertNotIn('href="javascript:', sitegen.render_abstract('[bad](javascript:alert(1))'))
+        # A formula inside a URL must not be substituted into an HTML attribute.
+        self.assertNotIn('href=', sitegen.render_abstract('[bad](https://example.org/$x$)'))
+
+    def test_pdf_abstract_fallback(self):
+        prose = 'This paper presents a new method for proving a classical result and gives several applications to theoretical computer science.'
+        pdf_text = 'Paper title\nAuthors\nAbstract. ' + prose + '\n\n1 Introduction\nDo not include this.'
+        self.assertEqual(preprints.abstract_from_pdf_text(pdf_text), prose)
+        self.assertIsNone(preprints.abstract_from_pdf_text('Abstract\n' + prose))
+        self.assertIsNone(preprints.abstract_from_pdf_text('Abstract\n' + prose.replace('classical', '\ufffd') + '\n1 Introduction'))
+        from unittest.mock import patch
+        with patch('preprints.time.sleep'):
+            result, messages = preprints.backfill_pdf_abstracts([self.paper], fetch=lambda url: url.encode(), extract=lambda data: prose)
+        self.assertEqual(result[0]['abstract'], prose)
+        self.assertEqual(result[0]['abstract_source'], 'https://eprint.iacr.org/2026/123.pdf')
+        self.assertEqual(result[0]['abstract_origin'], 'pdf')
+        self.assertIn('PDF ABSTRACT', messages[0])
+        upgraded, _ = preprints.merge_preprints(result, [self.record])
+        self.assertEqual(upgraded[0]['abstract'], self.record['abstract'])
+        self.assertEqual(upgraded[0]['abstract_origin'], 'metadata')
 
     def test_mismatch(self):
         r = {**self.record, 'authors': ['Alex Lombardi', 'Different Author']}

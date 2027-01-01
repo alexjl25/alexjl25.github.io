@@ -5,6 +5,7 @@ from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
 import json
+import re
 import shutil
 
 ROOT = Path(__file__).resolve().parent
@@ -74,26 +75,101 @@ def preferred_link(paper):
     return min(links, key=lambda link: order.index(source(link)))
 
 
+def pdf_url(link):
+    """Return the actual PDF URL when the source has a known PDF endpoint."""
+    parts = urlparse(link["url"])
+    host = parts.hostname or ""
+    if host in {"arxiv.org", "www.arxiv.org"} and parts.path.startswith(("/abs/", "/pdf/")):
+        return "https://arxiv.org/pdf/" + parts.path.split("/", 2)[2].removesuffix(".pdf")
+    if host in {"eprint.iacr.org", "ia.cr"}:
+        return "https://eprint.iacr.org" + parts.path.rstrip("/").removesuffix(".pdf") + ".pdf"
+    if parts.path.lower().endswith(".pdf"):
+        return link["url"]
+    return None
+
+
 def render_pdf_link(paper):
     link = preferred_link(paper)
-    url = link["url"]
-    parts = urlparse(url)
-    host = parts.hostname or ""
-    is_pdf = parts.path.lower().endswith(".pdf")
+    direct_pdf = pdf_url(link)
+    url = direct_pdf or link["url"]
+    is_pdf = direct_pdf is not None
     source = link["label"]
-    if host in {"arxiv.org", "www.arxiv.org"} and parts.path.startswith(("/abs/", "/pdf/")):
-        url = "https://arxiv.org/pdf/" + parts.path.split("/", 2)[2].removesuffix(".pdf")
-        is_pdf = True
-        source = "arXiv"
-    elif host in {"eprint.iacr.org", "ia.cr"}:
-        url = "https://eprint.iacr.org" + parts.path.rstrip("/").removesuffix(".pdf") + ".pdf"
-        is_pdf = True
-        source = "ePrint" if source == "ePrint" else source
     label = "PDF" if is_pdf else "Paper"
     description = f"{label} — {source}: {paper['title']}"
     return (f'<a class="paper-link {"pdf-link" if is_pdf else "source-link"}" href="{e(url)}" '
             f'title="{e(description)}" aria-label="{e(description)}">'
             f'<span class="file-icon" aria-hidden="true"></span>{label}</a>')
+
+
+# Protect TeX from the Markdown formatter. The original expression remains
+# visible until the browser typesets it, and also if typesetting is unavailable.
+ABSTRACT_MATH = re.compile(
+    r"(?<!\\)(?:\$\$.*?(?<!\\)\$\$|\\\[.*?\\\]|\\\(.*?\\\)|"
+    r"(?<!\$)\$(?!\$)(?:\\.|[^\\$])+?(?<!\\)\$(?!\$)|"
+    r"\\begin\{(equation\*?|align\*?|gather\*?|multline\*?)\}.*?\\end\{\1\})", re.S
+)
+# Small, deliberately restricted Markdown/LaTeX prose subset; raw HTML is
+# always escaped. Formulas are separate tokens so underscores and stars in
+# TeX can never be misinterpreted as Markdown emphasis.
+PROSE_MARKUP = re.compile(
+    r"(`[^`\n]+`|\*\*[^*]+\*\*|(?<!\*)\*[^*\n]+\*(?!\*)|"
+    r"(?<!\w)_[^_\n]+_(?!\w)|\\(?:emph|textit|textbf|texttt)\{[^{}]*\}|"
+    r"\[[^\]\n]+\]\(https?://[^\s)]+\))"
+)
+
+
+def render_abstract(text):
+    # Use placeholders (not HTML) to preserve math inside emphasis tags.
+    expressions = []
+    # Pick a sentinel that cannot collide with the original abstract.
+    sentinel = '\x00MATH'
+    while sentinel in text:
+        sentinel += '_'
+    token_re = re.compile(re.escape(sentinel) + r'(\d+)\x00')
+
+    def math_token(match):
+        raw = match.group(0)
+        display = raw.startswith(('$$', r'\[', r'\begin{'))
+        if raw.startswith(r'\begin{'):
+            tex = raw
+        elif raw.startswith(('$$', r'\[', r'\(')):
+            tex = raw[2:-2]
+        else:
+            tex = raw[1:-1]
+        classes = 'abstract-math display-math' if display else 'abstract-math'
+        expressions.append(f'<span class="{classes}" data-tex="{e(tex)}" data-display="{str(display).lower()}">{e(raw)}</span>')
+        return sentinel + str(len(expressions) - 1) + '\x00'
+
+    protected = ABSTRACT_MATH.sub(math_token, text)
+
+    def literal(part):
+        return e(part)
+
+    def inline(part):
+        pieces, pos = [], 0
+        for m in PROSE_MARKUP.finditer(part):
+            pieces.append(literal(part[pos:m.start()]))
+            raw = m.group(0)
+            if raw.startswith('`'):
+                pieces.append('<code>' + literal(raw[1:-1]) + '</code>')
+            elif raw.startswith('**'):
+                pieces.append('<strong>' + inline(raw[2:-2]) + '</strong>')
+            elif raw.startswith(('*', '_')):
+                pieces.append('<em>' + inline(raw[1:-1]) + '</em>')
+            elif raw.startswith('\\'):
+                command, value = raw[1:-1].split('{', 1)
+                tag = {'emph': 'em', 'textit': 'em', 'textbf': 'strong', 'texttt': 'code'}[command]
+                pieces.append(f'<{tag}>' + inline(value) + f'</{tag}>')
+            else:
+                label, url = raw[1:-1].split('](', 1)
+                pieces.append(literal(raw) if sentinel in url else anchor(label, url))
+            pos = m.end()
+        pieces.append(literal(part[pos:]))
+        return ''.join(pieces)
+
+    html = ''.join('<p>' + inline(part.strip()) + '</p>'
+                   for part in re.split(r'\n[ \t]*\n', protected) if part.strip())
+    return token_re.sub(lambda m: expressions[int(m.group(1))], html)
 
 
 def render_paper(paper, author_links, owner):
@@ -111,7 +187,7 @@ def render_paper(paper, author_links, owner):
         venue = ""
     link_html = render_pdf_link(paper)
     abstract = ('<details class="paper-abstract"><summary>Abstract</summary>'
-                f'<p>{e(paper["abstract"])}</p></details>') if paper.get("abstract") else ""
+                f'<div class="abstract-body">{render_abstract(paper["abstract"])}</div></details>') if paper.get("abstract") else ""
     note = f'<p class="paper-note">{e(paper["note"])}</p>' if paper.get("note") else ""
     return (
         f'<article class="paper" id="{e(paper["id"])}" data-kind="{e(paper["kind"])}" '
@@ -135,6 +211,16 @@ def render_pubs(papers, authors, owner):
     return "".join(sections)
 
 
+def render_bio_paragraph(paragraph):
+    """Render the owner's exact prose, preserving paragraph-specific links."""
+    prose = paragraph["text"]
+    links = paragraph.get("links", {})
+    if not links:
+        return f"<p>{e(prose)}</p>"
+    pattern = "(" + "|".join(re.escape(label) for label in sorted(links, key=len, reverse=True)) + ")"
+    return "<p>" + "".join(anchor(part, links[part]) if part in links else e(part) for part in re.split(pattern, prose)) + "</p>"
+
+
 def build(output=PUBLIC):
     profile = read_json("profile.json")
     papers = read_json("publications.json")
@@ -144,13 +230,7 @@ def build(output=PUBLIC):
     validate(papers, profile["name"])
     contact = [anchor(profile["email"], "mailto:" + profile["email"])]
     contact.extend(anchor(link["label"], link["url"]) for link in profile["links"])
-    paragraphs = "".join(f"<p>{e(p)}</p>" for p in profile["bio"])
-    prospective = profile["prospective"]
-    apply_text = "apply to our PhD program"
-    if apply_text in prospective:
-        prospective = e(prospective).replace(apply_text, anchor(apply_text, profile["apply_url"]))
-    else:
-        prospective = e(prospective)
+    paragraphs = "".join(render_bio_paragraph(p) for p in profile["bio"])
     teaching = "".join(
         f'<div class="course-row"><div class="term">{e(row["term"])} {row["year"]}</div>'
         f'<p class="course-title">{anchor(row["code"], row["url"])} {e(row["title"])}</p></div>'
@@ -168,6 +248,8 @@ def build(output=PUBLIC):
   <meta name="description" content="{e(profile['name'])} — {e(profile['position'])}, {e(profile['institution'])}. Research in cryptography and theoretical computer science.">
   <title>{e(profile['name'])} | {e(profile['institution'])}</title>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.min.css" integrity="sha384-BEr4uE5jhhMZajMxrUuiDsUH3oYU4Sa5CAHJFgwRcgDPPGPQYWen85GahgSWzGOr" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.6/dist/katex.min.js" integrity="sha384-XiaKOUE+Icv8TQR/khDY2VqGlKBvSNShT4Fj7d5e+K0XvRjP1jhIpNN18oG+Vvd/" crossorigin="anonymous"></script>
   <script src="assets/site.js" defer></script>
 </head>
 <body>
@@ -179,7 +261,7 @@ def build(output=PUBLIC):
     <section class="hero" aria-labelledby="name">
       <div class="hero-copy">
         <div class="hero-top"><h1 id="name">{e(profile['name'])}</h1></div>
-        <div class="bio">{paragraphs}<p>{prospective}</p></div>
+        <div class="bio">{paragraphs}</div>
         <div class="contact">{''.join(contact)}</div>
       </div>
       {portrait}

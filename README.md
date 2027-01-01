@@ -1,6 +1,6 @@
 # Alex Lombardi — Academic website
 
-A portable static website migrated from the existing academic homepage on Google Sites. The website is built entirely from local JSON, HTML, CSS and a small amount of JavaScript. **No CMS, database server, Google Sites account, API key or external frontend dependency is required to host the site.**
+A portable static website migrated from the existing academic homepage on Google Sites. The website is built entirely from local JSON, HTML, CSS and a small amount of JavaScript. **No CMS, database server, Google Sites account, or API key is required to host the site.**
 
 ## Preview locally
 
@@ -43,16 +43,19 @@ The above conference is an **example, not a claimed decision**. Use the paper's 
 
 ### Find updates automatically
 
-The daily **Synchronize preprints and QIP talks** workflow (`.github/workflows/publications.yml`) checks the public arXiv categories `quant-ph`, `cs.CR`, `cs.CC`, and `cs.DS`, the Cryptology ePrint Archive, and official QIP accepted-talk lists. It imports new papers from 2026 on, matches the author name, and fills missing abstracts and arXiv categories on existing records. It preserves curated venues, notes and titles. Multiple copies of the same paper remain in the data, but the site shows one PDF link: arXiv for `quant-ph` papers, ePrint otherwise, with fallback to whichever source exists. The workflow commits validated changes and triggers a Pages deploy.
+The daily **Synchronize preprints and QIP talks** workflow (`.github/workflows/publications.yml`) checks the public arXiv categories `quant-ph`, `cs.CR`, `cs.CC`, and `cs.DS`, the Cryptology ePrint Archive, and official QIP accepted-talk lists. It imports new papers from 2026 on, matches the author name, and fills missing abstracts and arXiv categories on existing records. It preserves curated venues, notes and titles. Multiple copies of the same paper remain in the data, but the site shows one PDF link: arXiv for `quant-ph` papers, ePrint otherwise, with fallback to whichever source exists. The workflow commits validated changes and triggers a Pages deploy. Abstracts use the original arXiv/ePrint metadata when available, retaining TeX and paragraph formatting; when metadata is missing, the workflow tries the associated PDF with Poppler. It accepts only clearly bounded text extracts and stores `abstract_source` and `abstract_origin` for provenance. PDF text extraction cannot reliably recover math or typography, so metadata is preferred and can later replace an automatic PDF fallback. A manually supplied abstract is not overwritten.
 
 Preview updates locally (no writes by default):
 
 ```sh
 python3 preprints.py
+python3 preprints.py --pdf-fallback  # optional; requires pdftotext (Poppler)
 python3 qip.py
 ```
 
-Append `--apply` to write changes. `preprints.py --since 2020` can discover older papers as well. Possible renamed papers, mismatched authors, and unmatched QIP talks are logged for review, not blindly added. QIP uses the verified 2027 accepted-talk HTML format, including plenary and contributed talks but not posters. It checks the current and upcoming conference from 2027 onward; if a future conference uses a different site or format, set `--year YEAR --url URL` or adjust the parser. After publishing, use the GitHub Actions log to check whether the remote sources are responding and what was imported. Abstracts are shown only once metadata has been fetched successfully.
+Append `--apply` to write changes. `preprints.py --since 2020` can discover older papers as well. Possible renamed papers, mismatched authors, and unmatched QIP talks are logged for review, not blindly added. QIP uses the verified 2027 accepted-talk HTML format, including plenary and contributed talks but not posters. It checks the current and upcoming conference from 2027 onward; if a future conference uses a different site or format, set `--year YEAR --url URL` or adjust the parser. After publishing, use the GitHub Actions log to check whether the remote sources are responding and what was imported. Abstracts are shown only once metadata or a reliable PDF abstract has been fetched successfully.
+
+**Abstract formatting:** an abstract in `data/publications.json` can contain `$...$`, `\(...\)`, `$$...$$`, or `\[...\]` math, blank lines for paragraphs, common Markdown emphasis (`*italic*`, `**bold**`, `_italic_`), inline code, HTTP(S) links, and simple LaTeX prose commands (`\emph{...}`, `\textit{...}`, `\textbf{...}`, `\texttt{...}`). Escape backslashes in JSON strings. KaTeX is loaded from a version-pinned CDN with integrity verification and typesets math when the abstract is expanded. If it cannot load or a formula uses an unsupported macro, the original TeX stays visible. Imported HTML is escaped rather than executed.
 
 DBLP is a separate weekly review workflow, using the verified profile <https://dblp.org/pid/198/8376.html>. It cannot detect confidential acceptances or reliably detect decisions before proceedings metadata appears.
 

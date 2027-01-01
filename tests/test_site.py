@@ -1,5 +1,7 @@
 import argparse
 import copy
+import re
+from html import unescape
 import tempfile
 import unittest
 from pathlib import Path
@@ -42,6 +44,13 @@ class SiteTests(unittest.TestCase):
             self.assertIn('id="teaching"', result)
             self.assertIn('id="service"', result)
             self.assertTrue((dest / "assets" / "portrait.png").exists())
+
+    def test_bio_preserves_text_and_links(self):
+        for paragraph in sitegen.read_json("profile.json")["bio"]:
+            html = sitegen.render_bio_paragraph(paragraph)
+            self.assertEqual(unescape(re.sub(r"<[^>]+>", "", html)), paragraph["text"])
+            for label, url in paragraph.get("links", {}).items():
+                self.assertIn(sitegen.anchor(label, url), html)
 
     def test_duplicate_id(self):
         with self.assertRaisesRegex(ValueError, "Duplicate paper ID"):

@@ -9,6 +9,9 @@ import argparse
 import copy
 import difflib
 import re
+import shutil
+import subprocess
+import unicodedata
 import sys
 import time
 import urllib.parse
@@ -17,7 +20,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 from manage import canonical_url, display_author, link_label, normalized, paper_id, parse_citation, request_bytes, save_and_build
-from sitegen import read_json
+from sitegen import pdf_url, preferred_link, read_json
 
 OWNER = "Alex Lombardi"
 ALIASES = {normalized(OWNER), normalized("Alex J. Lombardi")}
@@ -32,6 +35,11 @@ DEFAULT_SINCE = 2026
 
 def clean(s):
     return " ".join((s or "").split())
+
+
+def clean_abstract(text):
+    """Join source line wrapping without throwing away real paragraphs or TeX."""
+    return '\n\n'.join(clean(p) for p in re.split(r'\n[ \t]*\n', text or '') if p.strip())
 
 
 def owner_name(name):
@@ -87,7 +95,7 @@ def parse_arxiv(source):
         if not title or not re.match(r'\d{4}-\d\d-\d\d', published):
             raise ValueError(f'Incomplete arXiv metadata for {url}')
         records.append({'title': title, 'authors': authors, 'year': int(published[:4]),
-                        'url': url, 'abstract': clean(entry.findtext('a:summary', '', ATOM)),
+                        'url': url, 'abstract': clean_abstract(entry.findtext('a:summary', '', ATOM)),
                         'arxiv_categories': sorted(set(filter(None, cats)))})
     return records, int(total_text), len(entries)
 
@@ -161,8 +169,11 @@ class EprintAbstract(HTMLParser):
         elif tag == 'p' and self.ready:
             self.capture = True
             self.ready = False
-        elif tag == 'br' and self.capture:
-            self.parts.append(' ')
+        elif self.capture:
+            if tag == 'br':
+                self.parts.append('\n')
+            elif tag in {'em', 'i', 'strong', 'b', 'code'}:
+                self.parts.append({'em': '*', 'i': '*', 'strong': '**', 'b': '**', 'code': '`'}[tag])
 
     def handle_endtag(self, tag):
         if re.fullmatch(r'h[1-6]', tag) and self.heading is not None:
@@ -171,6 +182,8 @@ class EprintAbstract(HTMLParser):
         elif tag == 'p' and self.capture:
             self.capture = False
             self.done = True
+        elif self.capture and tag in {'em', 'i', 'strong', 'b', 'code'}:
+            self.parts.append({'em': '*', 'i': '*', 'strong': '**', 'b': '**', 'code': '`'}[tag])
 
     def handle_data(self, data):
         if self.heading is not None:
@@ -188,12 +201,16 @@ def parse_eprint_paper(source, url):
     abstract.feed(html)
     return {'title': clean(meta['title']), 'authors': author_names(meta['authors']),
             'year': int(urllib.parse.urlsplit(url).path.split('/')[1]), 'url': url,
-            'abstract': clean(''.join(abstract.parts))}
+            'abstract': clean_abstract(''.join(abstract.parts))}
 
 
 def discover_eprint(papers, fetch=get):
     search_url = EPRINT_SEARCH + '?' + urllib.parse.urlencode({'authors': OWNER})
-    links = parse_eprint_search(fetch(search_url))
+    try:
+        links = parse_eprint_search(fetch(search_url))
+    except (OSError, ValueError, urllib.error.URLError) as exc:
+        print(f'WARNING: ePrint search failed; checking known papers: {exc}', file=sys.stderr)
+        links = []
     existing = {canonical_url(l['url']): p for p in papers for l in p['links']}
     # Also fetch known ePrint links if the search omits them; e.g. author-name variants.
     links = list(dict.fromkeys(links + [u for u in existing if u.startswith('https://eprint.iacr.org/')]))
@@ -202,7 +219,7 @@ def discover_eprint(papers, fetch=get):
         old = existing.get(url)
         # Skip already enriched records, and never use one part's abstract as a
         # substitute for a combined conference-paper entry.
-        if old and (old.get('abstract') or (len(old['links']) > 1 and any(l['label'].startswith('Part ') for l in old['links']))):
+        if old and ((old.get('abstract') and old.get('abstract_origin') != 'pdf') or (len(old['links']) > 1 and any(l['label'].startswith('Part ') for l in old['links']))):
             continue
         time.sleep(1)
         try:
@@ -253,8 +270,10 @@ def merge_preprints(papers, records, since=DEFAULT_SINCE):
                 changes.append(f'LINK: {paper["title"]} → {link_label(url)}')
             # Only use an abstract for the actual title, not a different ePrint
             # part of a combined conference entry; preserve manual abstracts.
-            if title == normalized(paper['title']) and not paper.get('abstract') and record.get('abstract'):
+            if title == normalized(paper['title']) and (not paper.get('abstract') or paper.get('abstract_origin') == 'pdf') and record.get('abstract'):
                 paper['abstract'] = record['abstract']
+                paper['abstract_source'] = url
+                paper['abstract_origin'] = 'metadata'
                 changes.append(f'ABSTRACT: {paper["title"]}')
             if record.get('arxiv_categories') and paper.get('arxiv_categories') != record['arxiv_categories']:
                 paper['arxiv_categories'] = record['arxiv_categories']
@@ -273,6 +292,8 @@ def merge_preprints(papers, records, since=DEFAULT_SINCE):
                  'links': [{'label': link_label(url), 'url': url}]}
         if record.get('abstract'):
             paper['abstract'] = record['abstract']
+            paper['abstract_source'] = url
+            paper['abstract_origin'] = 'metadata'
         if record.get('arxiv_categories'):
             paper['arxiv_categories'] = record['arxiv_categories']
         result.insert(0, paper)
@@ -280,11 +301,96 @@ def merge_preprints(papers, records, since=DEFAULT_SINCE):
     return result, changes
 
 
+# PDF is a fallback only. Poppler can recover ordinary text, but mathematical
+# glyph positions and custom TeX macros cannot be reliably reconstructed.
+# Require a clear abstract heading AND a clear following-section boundary;
+# don't guess from the first arbitrary paragraph or a truncated text extract.
+PDF_ABSTRACT_HEADING = re.compile(r'^\s*abstract\b(?:\s*[:.\u2014\u2013-])?\s*(.*)$', re.I)
+PDF_ABSTRACT_END = re.compile(
+    r'^\s*(?:keywords?\b\s*[:.\u2014-]?|index terms\b|'
+    r'(?:[1I]\.?\s+)?introduction\b(?:\s*[:.]?\s*)$|'
+    r'1\.?\s+(?:overview|preliminaries|background|motivation)\s*$)', re.I)
+
+
+def abstract_from_pdf_text(text):
+    """Select a complete, clearly demarcated abstract in a text extraction."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        heading = PDF_ABSTRACT_HEADING.match(line)
+        if not heading:
+            continue
+        # 'Abstract algebra ...' can be a title, not an abstract heading.
+        if heading.group(1) and not re.match(r'^\s*abstract\s*[:.\u2014\u2013-]', line, re.I):
+            continue
+        body = [heading.group(1)] if heading.group(1) else []
+        for next_line in lines[i + 1:]:
+            if PDF_ABSTRACT_END.match(next_line):
+                # Extracted section number sometimes occupies its own line.
+                while body and not body[-1].strip():
+                    body.pop()
+                if body and re.fullmatch(r'\s*(?:1|I)\.?\s*', body[-1]):
+                    body.pop()
+                abstract = clean(' '.join(body))
+                if not 60 <= len(abstract) <= 6000 or len(abstract.split()) < 12:
+                    return None
+                if abstract[-1:] not in '.!?)]”’' or any(unicodedata.category(c) == 'Co' or c == '\ufffd' for c in abstract):
+                    return None
+                # Don't publish obvious interleaved mathematical layout or
+                # hyphenated words we would need to guess how to reconstruct.
+                if any(re.fullmatch(r'\s*\d+\s*', l) for l in body) or any(re.search(r'\w-$', l.strip()) for l in body):
+                    return None
+                return abstract
+            body.append(next_line)
+            if sum(map(len, body)) > 7000:
+                break
+    return None
+
+
+def extract_pdf_abstract(data, executable='pdftotext'):
+    if not data.startswith(b'%PDF-') or b'%%EOF' not in data[-4096:]:
+        raise ValueError('Incomplete or non-PDF response')
+    # Parse only the first three pages. No OCR, shell commands or TeX execution.
+    result = subprocess.run([executable, '-f', '1', '-l', '3', '-enc', 'UTF-8', '-', '-'],
+                            input=data, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            check=True, timeout=45)
+    return abstract_from_pdf_text(result.stdout.decode('utf-8', 'replace'))
+
+
+def backfill_pdf_abstracts(papers, fetch=get, extract=extract_pdf_abstract):
+    """Try the associated paper PDF only when no metadata abstract is present."""
+    result = copy.deepcopy(papers)
+    messages = []
+    for paper in result:
+        if paper.get('abstract') or paper['kind'] == 'thesis' or any(l['label'].startswith('Part ') for l in paper['links']):
+            continue
+        # Follow the preferred public PDF; never use a PDF for an unrelated work.
+        url = pdf_url(preferred_link(paper))
+        if not url:
+            continue
+        # Limit automated PDF fetches to the supported public preprint archives.
+        if urllib.parse.urlsplit(url).hostname not in {'arxiv.org', 'eprint.iacr.org'}:
+            continue
+        try:
+            time.sleep(1)
+            abstract = extract(fetch(url))
+            if not abstract:
+                messages.append(f'REVIEW: no reliable PDF abstract found: {paper["title"]}')
+                continue
+            paper['abstract'] = abstract
+            paper['abstract_source'] = url
+            paper['abstract_origin'] = 'pdf'
+            messages.append(f'PDF ABSTRACT: {paper["title"]}')
+        except (OSError, ValueError, subprocess.SubprocessError, urllib.error.URLError) as exc:
+            messages.append(f'WARNING: PDF abstract: {paper["title"]}: {exc}')
+    return result, messages
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--apply', action='store_true', help='Write new metadata and rebuild the site')
     parser.add_argument('--since', type=int, default=DEFAULT_SINCE, help='Earliest year for new entries; existing entries can be enriched from any year')
     parser.add_argument('--source', choices=['both', 'arxiv', 'eprint'], default='both')
+    parser.add_argument('--pdf-fallback', action='store_true', help='Try extracting missing abstracts from associated PDFs (requires pdftotext)')
     args = parser.parse_args()
     papers = read_json('publications.json')
     records, succeeded = [], 0
@@ -298,9 +404,15 @@ def main():
             print(f'{name}: {len(items)} matching records retrieved')
         except (OSError, ValueError, ET.ParseError, urllib.error.URLError) as exc:
             print(f'WARNING: {name}: {exc}', file=sys.stderr)
-    if not succeeded:
-        parser.exit(1, 'No publication source succeeded; no data changed.\n')
     proposed, changes = merge_preprints(papers, records, args.since)
+    if args.pdf_fallback:
+        if shutil.which('pdftotext'):
+            proposed, pdf_changes = backfill_pdf_abstracts(proposed)
+            changes.extend(pdf_changes)
+        else:
+            print('WARNING: PDF fallback requires pdftotext (Poppler); skipping.', file=sys.stderr)
+    if not succeeded and proposed == papers:
+        parser.exit(1, 'No publication source succeeded; no data changed.\n')
     print('\n'.join(changes) if changes else 'No changes found.')
     if args.apply and proposed != papers:
         save_and_build(proposed)

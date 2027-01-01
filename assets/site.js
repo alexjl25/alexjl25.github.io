@@ -28,3 +28,32 @@
   document.querySelector('.pub-controls').hidden = false;
   update();
 })();
+
+// Typeset mathematical abstracts only when expanded. Keep the original TeX
+// readable if the CDN is unavailable or a paper uses an unsupported macro.
+(() => {
+  function typeset(details) {
+    if (!details.open || !window.katex) return;
+    for (const formula of details.querySelectorAll('.abstract-math:not([data-typeset])')) {
+      const rendered = document.createElement('span');
+      try {
+        window.katex.render(formula.dataset.tex, rendered, {
+          displayMode: formula.dataset.display === 'true',
+          throwOnError: true,
+          trust: false,
+          maxExpand: 1000,
+          maxSize: 20,
+        });
+        formula.replaceChildren(...rendered.childNodes);
+        formula.dataset.typeset = 'true';
+      } catch (error) {
+        // Leave the original source intact instead of substituting incorrect math.
+        formula.dataset.typeset = 'failed';
+      }
+    }
+  }
+  for (const details of document.querySelectorAll('.paper-abstract')) {
+    details.addEventListener('toggle', () => typeset(details));
+    typeset(details);
+  }
+})();

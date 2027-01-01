@@ -6,11 +6,31 @@
   "email": "alex.lombardi@princeton.edu",
   "portrait": "assets/portrait.png",
   "bio": [
-    "I am an assistant professor of computer science at Princeton University. My research focuses on the theory and foundations of cryptography, both classical and quantum, and more broadly on theoretical computer science.",
-    "Previously, I was a Simons–Berkeley postdoctoral fellow hosted by Shafi Goldwasser. I received my PhD in computer science from MIT, advised by Vinod Vaikuntanathan."
+    {
+      "text": "I am an Assistant Professor of Computer Science at Princeton. Prospective students interested in cryptography (classical or quantum) are encouraged to apply to our PhD program.",
+      "links": {
+        "Princeton": "https://theory.cs.princeton.edu/",
+        "apply to our PhD program": "https://gradschool.princeton.edu/admission-onboarding/apply"
+      }
+    },
+    {
+      "text": "Previously, I was a Simons-Berkeley postdoctoral fellow hosted by Shafi Goldwasser. Before that, I was a graduate student in computer science at MIT, where I was fortunate to be advised by Vinod Vaikuntanathan.",
+      "links": {
+        "Simons": "https://simons.berkeley.edu/",
+        "Berkeley": "http://theory.cs.berkeley.edu/",
+        "Shafi Goldwasser": "https://simons.berkeley.edu/people/shafi-goldwasser",
+        "MIT": "https://toc.csail.mit.edu/",
+        "Vinod Vaikuntanathan": "http://people.csail.mit.edu/vinodv/"
+      }
+    },
+    {
+      "text": "My current interests lie mainly in the theory and foundations of cryptography, although I am broadly interested in theoretical computer science.",
+      "links": {
+        "cryptography": "https://sites.google.com/view/alex-lombardi/home/cos-533-fall-2023-princeton",
+        "theoretical computer science": "https://theory.cs.princeton.edu/"
+      }
+    }
   ],
-  "prospective": "Prospective students interested in cryptography (classical or quantum) are encouraged to apply to our PhD program.",
-  "apply_url": "https://gradschool.princeton.edu/admission-onboarding/apply",
   "links": [
     {
       "label": "Google Scholar",

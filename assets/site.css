@@ -64,7 +64,12 @@ select { padding: 7px 9px; max-width: 100%; }
 .paper-abstract { color: var(--muted); font-size: .88rem; margin-top: 8px; }
 .paper-abstract summary { cursor: pointer; color: var(--accent); font-weight: 500; width: fit-content; }
 .paper-abstract summary:focus-visible { outline: 2px solid #477eae; outline-offset: 3px; }
-.paper-abstract p { margin: 7px 0 3px; padding: 9px 0 9px 12px; border-left: 2px solid var(--line); line-height: 1.65; color: var(--ink); overflow-wrap: anywhere; }
+.abstract-body { margin: 7px 0 3px; padding: 9px 0 9px 12px; border-left: 2px solid var(--line); line-height: 1.65; color: var(--ink); overflow-wrap: break-word; min-width: 0; }
+.abstract-body p { margin: 0 0 .75em; }
+.abstract-body p:last-child { margin-bottom: 0; }
+.abstract-body .display-math { display: block; max-width: 100%; overflow-x: auto; }
+.abstract-body .katex-display { margin: .6em 0; }
+.abstract-body code { font-size: .92em; }
 .paper-note { color: var(--muted); font-size: .84rem; margin: 6px 0 0; }
 .course-row { display: grid; grid-template-columns: 110px minmax(0,1fr); gap: 26px; padding: 11px 0; border-bottom: 1px solid var(--line); }
 .course-row:last-child { border: 0; }
